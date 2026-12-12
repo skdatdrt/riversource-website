@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riversource Capital website variants</title>
+<meta name="claude:search" content="Website design review for Riversource Capital, a real estate private capital firm. A full redesign of the site with every page, sliding hero photos, scroll-reveal text, stacked service cards and a two-call-to-action footer. Premium minimal finance website, navy, gold and royal blue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light;--gold:#C09F45;--gold2:#D9B65F;--navy:#0F1C33;--royal:#2547DD;--ivory:#F6F3EC;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;font:16px/1.6 Montserrat,Helvetica,Arial,sans-serif;color:#111;background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.v{display:none}.v.on{display:block}
+[data-r]{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+[data-r].in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+
+<!-- ============ VARIANT 2: Arcano direction ============ -->
+<style>
+#v2{--ink:#0F1C33;font-weight:400;color:var(--ink)}
+#v2 .hd{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .6s var(--ease),color .6s,box-shadow .6s}
+#v2 .hd.s{background:#fff;color:var(--ink);box-shadow:0 1px 0 rgba(15,28,51,.08)}
+#v2 .hd .in{max-width:1360px;margin:0 auto;padding:18px clamp(20px,4vw,56px);display:flex;align-items:center;gap:32px}
+#v2 .brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+#v2 .brand img{height:48px;width:auto;filter:brightness(0) invert(1);transition:filter .6s}
+#v2 .hd.s .brand img{filter:none}
+#v2 .brand b{font:400 22px/1 Georgia,'Times New Roman',serif;letter-spacing:.02em}
+#v2 nav.m{display:flex;gap:28px;font-size:14px;font-weight:500}
+#v2 nav.m a{position:relative;padding:8px 0}
+#v2 nav.m a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+#v2 nav.m a:hover::after{transform:scaleX(1);transform-origin:left}
+#v2 .login{display:inline-flex;align-items:center;gap:8px;border:1px solid currentColor;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;min-height:44px;transition:background .4s,color .4s,border-color .4s}
+#v2 .login:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+#v2 .mb{display:none;background:none;border:0;color:inherit;width:44px;height:44px}
+@media(max-width:1060px){#v2 nav.m{display:none}#v2 .mb{display:block}}
+@media(max-width:520px){#v2 .brand b{display:none}#v2 .login span{display:none}#v2 .login{padding:10px 12px}}
+
+#v2 .mbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:none;border:0;color:inherit;min-height:44px;min-width:44px;padding:0 0 0 6px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+#v2 .mbtn svg{transition:transform .6s var(--ease)}#v2 .mbtn:hover svg{transform:rotate(45deg)}
+@media(max-width:520px){#v2 .mbtn span{display:none}}
+.menu{position:fixed;inset:0;z-index:80;background:#F1EDE4;color:#0F1C33;display:flex;flex-direction:column;padding:28px clamp(20px,7vw,120px) 32px;overflow-y:auto;clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--ease)}
+.menu.open{clip-path:inset(0)}
+.menu[hidden]{display:none}
+.mlab{position:absolute;left:18px;top:50%;transform:translate(-50%,-50%) rotate(-90deg) translateY(50%);transform-origin:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a8f99;white-space:nowrap}
+@media(max-width:900px){.mlab{display:none}}
+.mtop{display:flex;align-items:center;gap:22px}
+.mgrid{display:grid;place-items:center;width:44px;height:44px}
+.mlogo img{height:52px;width:auto}
+.mclose{margin-left:auto;display:inline-flex;align-items:center;gap:10px;background:none;border:0;color:inherit;min-height:44px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.mclose svg{transition:transform .6s var(--ease)}.mclose:hover svg{transform:rotate(90deg)}
+.mmid{flex:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:40px clamp(24px,4vw,64px);align-items:start;align-content:center;padding:56px 0}
+.mbig{display:flex;flex-direction:column}
+.mbig a{font:400 clamp(40px,4.8vw,72px)/1.06 Georgia,'Times New Roman',serif;letter-spacing:-.02em;width:fit-content;position:relative}
+.mcol{display:flex;flex-direction:column;gap:0;padding-top:12px}
+.mcol a{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:13px 0;width:fit-content}
+.menu a{position:relative}
+.menu .mbig a::after,.menu .mcol a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.menu .mbig a::after{bottom:2px;height:2px}
+.menu a:hover::after,.menu a.cur::after{transform:scaleX(1);transform-origin:left}
+.menu a.cur{color:#7D6420}
+.mbot{display:grid;gap:22px}
+.msearch{position:relative;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(15,28,51,.35);padding:4px 0}
+.msearch input{flex:1;border:0;background:none;font:italic 16px Montserrat,sans-serif;color:#0F1C33;padding:12px 0;outline:0}
+.msearch:focus-within{border-color:var(--gold)}
+.mres{position:absolute;left:0;right:0;bottom:100%;margin-bottom:8px;background:#fff;box-shadow:0 18px 40px rgba(15,28,51,.12);display:none;flex-direction:column;max-height:50vh;overflow:auto}
+.mres.on{display:flex}
+.mres a{padding:12px 18px;font-size:15px;display:flex;justify-content:space-between;gap:16px}
+.mres a small{color:#7D6420;font-size:13px}
+.mres a:hover,.mres a:focus{background:#F6F3EC;outline:0}
+.mres p{margin:0;padding:12px 18px;font-size:14px;color:#5a6170}
+.msoc{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 44px}
+.msoc a{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:13px 0;color:#3c4659}
+.msoc a:hover{color:#7D6420}
+.menu .st{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.menu.open .st{opacity:1;transform:none;transition-delay:calc(.25s + var(--i)*.05s)}
+@media(max-width:900px){.mmid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:36px 0}.mbig{grid-column:1/-1}.msoc{justify-content:flex-start;gap:6px 28px}}
+@media(max-width:420px){.mmid{grid-template-columns:minmax(0,1fr)}.mcol{padding-top:0}}
+@media(max-height:560px) and (min-width:600px){.mmid{padding:24px 0}.mbig a{font-size:clamp(32px,9vh,56px)}}
+/* responsive refinements */
+html{-webkit-text-size-adjust:100%}
+@media(max-height:560px) and (orientation:landscape){
+ .hero,#v2 .hero{min-height:0;height:100svh}
+ #v2 .hero h1{font-size:clamp(38px,11vh,64px)}
+ #v2 .hero .cap{bottom:84px}#v2 .hero .cap p{font-size:14px;max-width:340px}
+ .ctl{bottom:20px!important}
+ #v2 .sc{position:relative;top:auto;height:auto;min-height:340px}
+ .i2 .ban{min-height:0;height:100svh}
+ #v2 .hd .in{padding-top:10px;padding-bottom:10px}
+}
+.i2 .ban.strip{height:clamp(480px,38vw,72svh);min-height:0}.i2 .ban.strip h1{max-width:20ch}
+@media(min-width:1800px){#v2 .hd .in{max-width:1680px}#v2 .stm .w,#v2 .svc .hdg,#v2 .eth .w,#v2 .ft .w,.i2 .w{max-width:1520px}#v2 .hero .cap p{font-size:18px;max-width:440px}.i2 p,#v2 .ft p{font-size:17px}}
+#v2 .drawer{position:fixed;inset:0;z-index:60;background:var(--ink);color:#fff;padding:96px 28px 28px;display:flex;flex-direction:column;gap:6px;transform:translateX(100%);transition:transform .7s var(--ease)}
+#v2 .drawer.open{transform:none}
+#v2 .drawer a{font:400 30px/1.5 Georgia,'Times New Roman',serif}
+#v2 .drawer .x{position:absolute;top:18px;right:20px;width:44px;height:44px;background:none;border:0;color:#fff;font-size:28px}
+</style>
+<div class="v on" id="v2">
+<header class="hd"><div class="in">
+<a class="brand" href="#v2" aria-label="Riversource Capital home"><img src="img/rs-logo.png" alt=""><b>Riversource Capital</b></a>
+<nav class="m" aria-label="Main"><a href="#v2">About Us</a><a href="#v2">Services</a><a href="#v2">Our Philosophy</a><a href="#v2">Principles</a><a href="#v2">Speak to an Expert</a></nav>
+<a class="login" href="#v2-login"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="4.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 13c.6-2.8 2.6-4.2 5.2-4.2s4.6 1.4 5.2 4.2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>Client Login</span></a>
+
+<button class="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-open><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="5" cy="5" r="1.6" fill="currentColor"/><circle cx="11" cy="5" r="1.6" fill="currentColor"/><circle cx="17" cy="5" r="1.6" fill="currentColor"/><circle cx="5" cy="11" r="1.6" fill="currentColor"/><circle cx="11" cy="11" r="1.6" fill="currentColor"/><circle cx="17" cy="11" r="1.6" fill="currentColor"/><circle cx="5" cy="17" r="1.6" fill="currentColor"/><circle cx="11" cy="17" r="1.6" fill="currentColor"/><circle cx="17" cy="17" r="1.6" fill="currentColor"/></svg></button></div></header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Main navigation" hidden>
+<span class="mlab" aria-hidden="true">_Main navigation</span>
+<div class="mtop"><span class="mgrid" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="5" cy="5" r="1.6" fill="currentColor"/><circle cx="11" cy="5" r="1.6" fill="currentColor"/><circle cx="17" cy="5" r="1.6" fill="currentColor"/><circle cx="5" cy="11" r="1.6" fill="currentColor"/><circle cx="11" cy="11" r="1.6" fill="currentColor"/><circle cx="17" cy="11" r="1.6" fill="currentColor"/><circle cx="5" cy="17" r="1.6" fill="currentColor"/><circle cx="11" cy="17" r="1.6" fill="currentColor"/><circle cx="17" cy="17" r="1.6" fill="currentColor"/></svg></span><a class="mlogo" href="#v2-home"><img src="img/rs-logo.png" alt="Riversource Capital"></a><button class="mclose" data-close>Close <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
+<div class="mmid">
+<nav class="mbig" aria-label="Primary"><a href="#v2-about" data-p="about">About Us</a><a href="#v2-alt" data-p="alt">Services</a><a href="#v2-philosophy" data-p="philosophy">Our Philosophy</a><a href="#v2-principles" data-p="principles">Principles</a></nav>
+<nav class="mcol" aria-label="Services"><a href="#v2-alt" data-p="alt">Alternative Investment</a><a href="#v2-domestic" data-p="domestic">Domestic Fund</a><a href="#v2-intl" data-p="intl">International Fund</a><a href="#v2-gpc" data-p="gpc">Global Private Client</a><a href="#v2-bpa" data-p="bpa">Business &amp; Promoter Advisory</a></nav>
+<nav class="mcol" aria-label="Firm"><a href="#v2-home" data-p="home">Home</a><a href="#v2-team" data-p="team">Team</a><a href="#v2-contact" data-p="contact">Speak to an Expert</a><a href="#v2-login" data-p="login">Client Login</a></nav>
+</div>
+<div class="mbot"><div class="msearch"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.4"/></svg><input type="search" placeholder="Search the site…" aria-label="Search the site" autocomplete="off"><div class="mres" role="list"></div></div>
+<div class="msoc"><a href="#v2-contact">_info@riversourcecap.com</a><a href="#v2-contact">_+91 22 6574 2400</a><a href="#v2-contact">_Mumbai</a><a href="#v2-contact">_GIFT City</a></div></div>
+</div>
+
+<div class="home">
+<style>
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#111}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides.anim{scroll-snap-type:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow:hidden;position:relative}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s linear}
+.slide.cur img{transform:scale(1)}
+#v2 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,28,51,.45) 0%,rgba(15,28,51,0) 30%,rgba(15,28,51,0) 45%,rgba(15,28,51,.82) 100%);pointer-events:none}
+#v2 .hero .cap{position:absolute;z-index:2;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(150px,18vh,190px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;color:#fff;pointer-events:none}
+#v2 .hero h1{margin:0;font:400 clamp(44px,7.4vw,112px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.02em}
+#v2 .hero h1 i{display:block;color:var(--gold2)}
+#v2 .hero .cap p{margin:0;max-width:380px;font-size:16px;line-height:1.7;color:rgba(255,255,255,.88)}
+.ctl{position:absolute;z-index:3;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:84px;display:flex;align-items:center;gap:20px;color:#fff}
+.bars{display:flex;gap:10px;flex:1}
+.bars button{flex:1;max-width:120px;height:44px;border:0;background:none;padding:0;position:relative}
+.bars button::before,.bars button i{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:rgba(255,255,255,.3)}
+.bars button i{background:#fff;transform:scaleX(0);transform-origin:left}
+.bars button.cur i{animation:fill var(--t,6.5s) linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.arr{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;display:grid;place-items:center;transition:background .4s,color .4s}
+.arr:hover{background:#fff;color:#111}
+</style>
+<section class="hero" aria-roledescription="carousel" aria-label="Riversource offices">
+<div class="slides" tabindex="0">
+<figure class="slide" style="margin:0"><img src="img/rs-hero-1.webp" srcset="img/rs-hero-1-sm.webp 960w, img/rs-hero-1.webp 1920w" sizes="100vw" alt="Riversource Capital reception with the gold logo above a navy desk"></figure>
+<figure class="slide" style="margin:0"><img src="img/rs-hero-2.webp" srcset="img/rs-hero-2-sm.webp 960w, img/rs-hero-2.webp 1920w" sizes="100vw" loading="lazy" alt="Arched bookshelves in the Riversource office"></figure>
+<figure class="slide" style="margin:0"><img src="img/rs-hero-3.webp" srcset="img/rs-hero-3-sm.webp 960w, img/rs-hero-3.webp 1920w" sizes="100vw" loading="lazy" alt="Client lounge with world clocks for India, Dubai, Singapore and London"></figure>
+<figure class="slide" style="margin:0" aria-hidden="true"><img src="img/rs-hero-1.webp" srcset="img/rs-hero-1-sm.webp 960w, img/rs-hero-1.webp 1920w" sizes="100vw" alt=""></figure>
+</div>
+<div class="cap"><h1 data-r>Riversource<i>Capital</i></h1><p data-r style="--d:.2s">Where financial growth generation meets enduring values. Structured, customised capital for real estate since 2013.</p></div>
+<div class="ctl"><div class="bars"><button aria-label="Slide 1"><i></i></button><button aria-label="Slide 2"><i></i></button><button aria-label="Slide 3"><i></i></button></div><button class="arr" data-prev aria-label="Previous slide"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><button class="arr" data-next aria-label="Next slide"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
+</section>
+
+<style>
+#v2 .stm{background:var(--ivory);padding:clamp(96px,16vh,180px) clamp(20px,4vw,56px)}
+#v2 .stm .w{max-width:1240px;margin:0 auto}
+#v2 .stm h2{margin:0 0 40px;font:500 14px/1 Montserrat,sans-serif;color:#7D6420}
+#v2 .words{margin:0;font:400 clamp(28px,3.6vw,54px)/1.3 Georgia,'Times New Roman',serif;letter-spacing:-.01em}
+#v2 .words span{opacity:.16;transition:opacity .5s var(--ease)}
+#v2 .words span.lit{opacity:1}
+</style>
+<section class="stm"><div class="w"><h2>Riversource (A Forward Momentum)</h2><p class="words">Just as rivers carve lasting paths through shifting landscapes, Riversource Capital creates enduring value through fluid, forward-looking investment solutions. We are committed to being a steady &amp; strategic source of capital in an ever-changing world.</p></div></section>
+
+<style>
+#v2 .svc{background:var(--ivory);padding:0 clamp(12px,2vw,24px) 120px}
+#v2 .svc .hdg{max-width:1240px;margin:0 auto;padding:0 clamp(8px,2vw,32px) 48px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+#v2 .svc .hdg h2{margin:0;font:400 clamp(36px,4.4vw,64px)/1.05 Georgia,'Times New Roman',serif}
+#v2 .svc .hdg p{margin:0;max-width:420px;color:#4c5566}
+#v2 .stack{display:flex;flex-direction:column;gap:24px}
+#v2 .sc{position:sticky;top:calc(88px + var(--i) * 52px);height:calc(100svh - 140px);min-height:480px;border-radius:8px;overflow:hidden;color:#fff}
+#v2 .sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#v2 .sc .pill{position:absolute;top:16px;left:20px;display:inline-flex;align-items:center;gap:8px;background:rgba(15,28,51,.72);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500}
+#v2 .sc .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold2)}
+#v2 .sc .pn{position:absolute;left:0;bottom:clamp(24px,8vh,80px);width:min(760px,100%);background:rgba(15,28,51,.8);padding:clamp(24px,3vw,40px)}
+#v2 .sc h3{margin:0 0 14px;font:400 clamp(32px,4.2vw,62px)/1.05 Georgia,'Times New Roman',serif}
+#v2 .sc p{margin:0;color:rgba(255,255,255,.85);max-width:600px}
+#v2 .sc .go{position:absolute;right:clamp(20px,3vw,40px);bottom:clamp(24px,8vh,80px);width:64px;height:64px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .6s var(--ease),background .4s}
+#v2 .sc .go:hover{transform:rotate(-45deg);background:var(--gold2)}
+@media(max-width:700px){#v2 .sc .go{display:none}#v2 .sc{top:calc(76px + var(--i) * 40px)}}
+</style>
+<section class="svc">
+<div class="hdg"><h2 data-r>What we do</h2><p data-r style="--d:.15s">Asset-backed, transaction-oriented capital across the full investment lifecycle, for UHNIs, family offices, corporates and institutions.</p></div>
+<div class="stack">
+<article class="sc" style="--i:0"><img src="img/rs-hero-1.webp" srcset="img/rs-hero-1-sm.webp 960w, img/rs-hero-1.webp 1920w" sizes="100vw" loading="lazy" alt=""><span class="pill">Alternative Investment</span><div class="pn"><h3>Alternative Investment</h3><p>Domestic and international funds across real assets, structured investments and special situations, built for capital preservation and risk-adjusted returns.</p></div><a class="go" href="#v2-alt" aria-label="Alternative Investment"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 6v9H6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></article>
+<article class="sc" style="--i:1"><img src="img/rs-hero-2.webp" srcset="img/rs-hero-2-sm.webp 960w, img/rs-hero-2.webp 1920w" sizes="100vw" loading="lazy" alt=""><span class="pill">Global Private Client</span><div class="pn"><h3>Global Private Client</h3><p>A long-term partner to a small group of private clients and families, combining proprietary access, institutional expertise and personal engagement.</p></div><a class="go" href="#v2-gpc" aria-label="Global Private Client"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 6v9H6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></article>
+<article class="sc" style="--i:2"><img src="img/rs-hero-3.webp" srcset="img/rs-hero-3-sm.webp 960w, img/rs-hero-3.webp 1920w" sizes="100vw" loading="lazy" alt=""><span class="pill">Business &amp; Promoter Advisory</span><div class="pn"><h3>Business &amp; Promoter Advisory</h3><p>Capital structures and strategic counsel for promoters and growing businesses, designed to manage risk and unlock long-term value.</p></div><a class="go" href="#v2-bpa" aria-label="Business and Promoter Advisory"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 6v9H6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></article>
+</div>
+</section>
+
+<style>
+#v2 .eth{background:var(--ink);color:#fff;padding:clamp(96px,14vh,160px) clamp(20px,4vw,56px)}
+#v2 .eth .w{max-width:1240px;margin:0 auto}
+#v2 .eth h2{margin:0 0 64px;font:400 clamp(36px,4.4vw,64px)/1.05 Georgia,'Times New Roman',serif}
+#v2 .eth ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:48px 32px}
+#v2 .eth li{border-top:1px solid rgba(217,182,95,.45);padding-top:24px;font:400 24px/1.3 Georgia,'Times New Roman',serif}
+#v2 .eth li span{display:block;margin-top:12px;font:400 15px/1.6 Montserrat,sans-serif;color:rgba(255,255,255,.7)}
+</style>
+<section class="eth"><div class="w"><h2 data-r>Our ethos</h2>
+<ul>
+<li data-r>Clarity in complexity<span>We find opportunity in complex situations and explain it plainly.</span></li>
+<li data-r style="--d:.12s">Partnership over transactions<span>Long relationships with developers, operators and investors.</span></li>
+<li data-r style="--d:.24s">Capital resilience through market cycles<span>Structures built for downside protection in every market.</span></li>
+<li data-r style="--d:.36s">Real estate expertise with institutional execution<span>Deep Indian market knowledge, delivered with discipline.</span></li>
+</ul></div></section>
+
+</div><div class="inner"></div>
+<style>
+#v2 .ft{background:#0A1426;color:#fff;padding:clamp(80px,12vh,128px) clamp(20px,4vw,56px) 96px}
+#v2 .ft .w{max-width:1240px;margin:0 auto}
+#v2 .ft .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:48px 64px;padding-bottom:64px;border-bottom:1px solid rgba(255,255,255,.14)}
+#v2 .ft h3{margin:0 0 14px;font:400 clamp(28px,3vw,40px)/1.15 Georgia,'Times New Roman',serif}
+#v2 .ft p{margin:0 0 28px;color:rgba(255,255,255,.72);max-width:460px}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:14px 26px;border-radius:999px;background:var(--gold);color:#0F1C33;font-size:14px;font-weight:600;transition:background .4s,gap .5s var(--ease)}
+.cta:hover{background:var(--gold2);gap:18px}
+.cta.o{background:none;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.cta.o:hover{background:#fff;color:#0F1C33}
+#v2 .ft .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;font-size:13px;color:rgba(255,255,255,.55)}
+</style>
+<footer class="ft"><div class="w">
+<div class="two">
+<div data-r><h3>Looking to optimise your investments?</h3><p>We provide a clear overview of our services, market approach and performance insights, along with a tailored plan for your financial objectives.</p><a class="cta" href="#v2-contact">Speak to an expert <span aria-hidden="true">→</span></a></div>
+<div data-r style="--d:.15s"><h3>Partner with us</h3><p>Learn how Riversource Capital is creating long-term value through responsible investment strategies.</p><a class="cta o" href="#v2-team">Connect with our team <span aria-hidden="true">→</span></a></div>
+</div>
+<div class="bot"><span>© 2025 Riversource Capital Management Private Limited</span><span>About Us · Services · Our Philosophy · Principles</span></div>
+</div></footer>
+</div>
+
+<style>
+/* shared nav dropdowns */
+.dd{position:relative;display:inline-flex}
+.dd>.sub{position:absolute;top:100%;left:-18px;min-width:250px;padding:10px 0;background:#fff;color:#111;box-shadow:0 18px 40px rgba(0,0,0,.12);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility .4s;z-index:5;display:flex;flex-direction:column;text-transform:none;font-weight:500;letter-spacing:0}
+.dd:hover>.sub,.dd:focus-within>.sub{opacity:1;visibility:visible;transform:none}
+.dd .sub a{padding:10px 20px!important;font-size:14px;white-space:nowrap;border:0!important}
+.dd .sub a:hover{background:#f5f2ea}
+.dd .sub a.l2{padding-left:36px!important;font-size:13px;color:#555}
+.drawer a.l2{font-size:20px!important;padding-left:18px;opacity:.8}
+.drawer{overflow-y:auto}
+.home[hidden],.inner[hidden]{display:none}
+.ph-note{font-size:12px;opacity:.7;margin-top:10px}
+
+/* ===== V2 inner: Arcano direction ===== */
+.i2{color:#0F1C33;background:var(--ivory)}
+.i2 .w{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.i2 .ban{position:relative;height:72vh;height:72svh;min-height:460px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.i2 .ban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 2.4s var(--ease)}
+.i2 .ban.in img{transform:scale(1)}
+.i2 .ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,28,51,.5),rgba(15,28,51,.05) 35%,rgba(15,28,51,.85))}
+.i2 .ban .w{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,8vh,80px)}
+.i2 .ban .crumb{font-size:13px;color:rgba(255,255,255,.75);margin-bottom:16px}
+.i2 .ban h1{margin:0;font:400 clamp(42px,6.4vw,96px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.02em;max-width:14ch}
+.i2 .ban p{margin:22px 0 0;max-width:560px;font-size:17px;color:rgba(255,255,255,.85)}
+.i2 .sec{padding:clamp(72px,12vh,140px) 0}
+.i2 .sec.dk{background:#0F1C33;color:#fff}
+.i2 .sec.wh{background:#fff}
+.i2 h2{margin:0 0 28px;font:400 clamp(32px,3.8vw,56px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.01em}
+.i2 h3{margin:0 0 10px;font:400 24px/1.25 Georgia,'Times New Roman',serif}
+.i2 .lead{font:400 clamp(22px,2.2vw,32px)/1.4 Georgia,'Times New Roman',serif;margin:0 0 28px;max-width:30ch}
+.i2 .sub{font-size:15px;font-weight:500;color:#7D6420;margin:-12px 0 24px}
+.i2 .dk .sub{color:var(--gold2)}
+.i2 p{margin:0 0 16px;max-width:68ch;color:#3c4659}
+.i2 .dk p{color:rgba(255,255,255,.75)}
+.i2 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:48px 80px;align-items:start}
+.i2 .sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:48px 80px;align-items:center}
+.i2 .sp.rev .im{order:-1}
+.i2 .im{overflow:hidden;border-radius:6px}
+.i2 .im img{width:100%;aspect-ratio:4/3;object-fit:cover;transform:scale(1.1);transition:transform 1.8s var(--ease)}
+.i2 .im.in img{transform:scale(1)}
+.i2 ul.ln{list-style:none;margin:8px 0 20px;padding:0}
+.i2 ul.ln li{padding:14px 0;border-top:1px solid rgba(15,28,51,.14)}
+.i2 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:40px 32px;margin-top:40px}
+.i2 .it{border-top:1px solid rgba(192,159,69,.6);padding-top:22px}
+.i2 .it p{font-size:15px}
+.i2 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:0;margin-top:40px;border-top:1px solid rgba(255,255,255,.2)}
+.i2 .st{padding:32px 24px 32px 0}
+.i2 .st small{display:block;font-size:13px;color:rgba(255,255,255,.6)}
+.i2 .st b{display:block;margin:10px 0 4px;font:400 clamp(38px,4vw,58px)/1 Georgia,'Times New Roman',serif;color:#fff}
+.i2 .st span{font-size:13px;color:var(--gold2)}
+.i2 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px;margin-top:8px;border-top:1px solid rgba(255,255,255,.2);padding-top:28px}
+.i2 .facts div small{display:block;font-size:13px;color:rgba(255,255,255,.6);margin-bottom:6px}
+.i2 .ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:32px;margin-top:40px}
+.i2 .pp .ph{overflow:hidden;border-radius:6px;margin-bottom:18px;background:#e9e4d8}
+.i2 .pp img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1.2s var(--ease)}
+.i2 .pp:hover img{transform:scale(1.05)}
+.i2 .pp .r{font-size:14px;color:#7D6420;margin:-4px 0 10px}
+.i2 .pp p{font-size:15px}
+.i2 .fund{border-top:1px solid rgba(15,28,51,.16);padding:36px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px 64px}
+.i2 .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#0F1C33;background:#fff;border-radius:999px;padding:6px 12px;margin-bottom:14px}
+.i2 .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.i2 .dk .tag{background:rgba(255,255,255,.1);color:#fff}
+.i2 .note{margin-top:40px;background:#fff;padding:32px clamp(20px,3vw,40px);border-radius:6px}
+.i2 form{display:grid;gap:22px}
+.i2 .fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px}
+.i2 label{display:block;font-size:13px;font-weight:500;margin-bottom:8px}
+.i2 input,.i2 textarea{width:100%;border:0;border-bottom:1px solid rgba(15,28,51,.3);background:transparent;padding:12px 0;font:16px Montserrat,sans-serif;color:#0F1C33;outline:0;transition:border-color .4s}
+.i2 input:focus,.i2 textarea:focus{border-color:var(--gold)}
+.i2 textarea{min-height:120px;resize:vertical}
+.i2 button.cta{border:0;justify-self:start}
+.i2 .off{display:grid;gap:36px}
+.i2 .off b{display:block;font:400 22px Georgia,'Times New Roman',serif;margin-bottom:8px}
+.i2 .off p{font-size:15px;margin:0 0 4px}
+.i2 .msg{font-size:14px;color:#2E7D4F;min-height:20px}
+
+</style>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const I=n=>'img/'+n+(/^(ic-[a-f]|t\d)$/.test(n)?'.png':'.webp');
+
+/* ---------- site content, taken from riversourcecap.com/website (Dec 2026) ---------- */
+const NAV=[['home','Home'],['about','About Us',[['team','Team']]],['alt','Services',[['alt','Alternative Investment'],['domestic','Domestic Fund',2],['intl','International Fund',2],['gpc','Global Private Client'],['bpa','Business & Promoter Advisory']]],['philosophy','Our Philosophy'],['principles','Principles'],['contact','Speak to an Expert']];
+const BOARD='banner-board',FUNDSTRAT='Senior Secured / Asset-backed / Structured';
+const C={
+about:{t:'About Us',sum:'Intelligent capital. Enduring impact.',img:'about-2',s:[
+ {t:'split',eb:'About Riversource',h:'Intelligent Capital. Enduring Impact.',top:1,img:'about-1',p:['At Riversource Capital, we believe that investment when structured with precision and deployed with purpose has the power to transform businesses, unlock potential, and create long-term value. Real estate, to us, is more than an asset class it’s the foundation for thriving communities and resilient economies.','We integrate the rigor of structured finance with the foresight of private equity to navigate the complex and dynamic real estate markets of India.']},
+ {t:'split',rev:1,h:'A Vision Shaped Like a River',img:'about-2',ar:'459/215',p:['Inspired by the steady, shaping power of a river, our brand story is one of persistence, purpose, and transformation.','Founded by Vishnu Prakash Rathore in 2013, Riversource Capital emerged to bridge the gap between traditional lending and equity investing. What began as a bold idea became a differentiated investment approach unlocking real estate value through structured, customized financing strategies conventional capital couldn’t offer.']},
+ {t:'split',h:'Disciplined Approach.<br>Deep Insight. Trusted Partnerships.',img:'about-3',p:['Our approach is rooted in market expertise, disciplined underwriting, and long-term collaboration.'],li:['We partner closely with developers, operators, and investors','We engineer capital structures that support growth while managing risk','We lead with transparency, integrity, and results'],p2:'We don’t just deploy capital—we deliver trust, performance, and sustainable impact.'},
+ {t:'cards',k:'brand',h:'Shaping the Future of Real Estate Capital',p:['Riversource Capital combines the strength of structured debt, the agility of private equity, and the discipline of asset management.','We thrive where others hesitate finding opportunity in complexity, and clarity in chaos.'],sub:'Our brand stands for:',items:[['ic-river','Riversource','A continuous and reliable flow of capital and ideas'],['ic-capital','Capital','A force for growth, innovation, and transformation']]}]},
+team:{t:'Team',parent:'about',sum:'Decades of experience across real estate investment, structured finance, private equity and asset management.',img:'team-hero',s:[
+ {t:'split',h:'Riversource Team',top:1,img:'team-hero',bleed:1,p:['At Riversource Capital, our team brings together decades of experience across real estate investment, structured finance, private equity, and asset management. We are united by a shared belief: that disciplined execution, creative structuring, and long-term partnerships drive superior outcomes.','Our professionals have led transactions across asset classes, geographies, and capital structures — from senior debt to joint ventures, distressed assets to value-add equity. We combine deep market knowledge with institutional rigor and entrepreneurial agility.']},
+ {t:'cards',h:'What Sets Our Team Apart',items:[['t1','Multidisciplinary Expertise','Our backgrounds span investment banking, real estate development, private credit, and fund management giving us a 360° perspective on every deal.'],['t2','Structuring Precision','We engineer capital stacks that solve real problems maximising risk-adjusted returns while aligning stakeholders across the table.'],['t3','Hands-On Partnership','We’re not passive investors. We work closely with our Investee Company, operating partners and borrowers to drive performance and unlock value.'],['t4','Integrity & Accountability','Trust is at the core of how we operate. Our team is known for straight talk, clear thinking, and follow-through.']],after:'We take pride in our ability to move decisively without compromising diligence or discipline. At Riversource Capital, every team member is committed to a single mission: delivering capital solutions that stand up in real estate markets and deliver through market cycles.'},
+ {t:'people',h:'Management',items:[['p-vishnu','Vishnu Prakash Rathore','Founder & Director','Riversource Capital was founded by Vishnu Prakash Rathore, a seasoned investment professional with a…'],['p-sanghmitra','Sanghmitra Chouhan','Executive Director','Sanghmitra Chouhan is a seasoned corporate professional with over 18 years of experience in…'],['p-kanishk','Kanishk Chauhan','Non-Executive Director','Kanishk Chauhan with more than 15-years of HR background, Kanishk has been at the forefront…']]},
+ {t:'cards',k:'num',h:'Advisory Board',p:['Riversource Capital is ably guided by an Advisory Board, a group of experienced professionals who provide strategic guidance, industry insights, and credibility to Riversource Capital but do not typically have legal or fiduciary responsibilities like a formal board of directors.'],sub:'Purpose of the Advisory Board',items:[['','Strategic Insight','Offer guidance on market trends, investment strategy, and growth opportunities.'],['','Network Expansion','Leverage their personal and professional networks to open doors for partnerships, fundraising, or client development.'],['','Credibility','Lend prestige and legitimacy, especially useful for newer or boutique firms.'],['','Risk Management','Provide independent perspectives to help identify and mitigate risks']]},
+ {t:'list',h:'Roles & Governance',li:['Review and challenge the firm’s investment strategy.','Advise on new fund launches or strategic shifts.','Introduce the firm to investors or deal opportunities.','Support due diligence on large or complex deals.','Serve as a sounding board for the executive team.','Typically meet quarterly or semi-annually.','May serve on committees (e.g., ethics, risk, strategy).','Non-binding advice — the firm is not obligated to act on recommendations.']},
+ {t:'people',k:'board',h:'Advisory Board Members',items:[['p-ambreesh','Ambreesh Baliga','Advisory Board','Ambareesh Baliga, is experienced in different facets of the market for over last 40 years…'],['p-mahendar','Mahendar Parekh','Advisory Board','Mahendar Parekh is a corporate veteran with a track record of about 43 years..,']]}]},
+alt:{t:'Alternative Investment',parent:'svc',ban:BOARD,bt:1,sum:'Real Assets | Structured Investments | Special Situations',s:[
+ {t:'text',h:'Real Assets | Structured Investments | Special Situations',p:['Riversource Capital combines its asset management expertise with modern tools to provide investors access to optimal and innovative investments.','The platform combines deep Indian market expertise, proprietary investment origination, disciplined underwriting and active asset management to identify and execute differentiated investment opportunities backed by underlying asset value and supported by robust transaction structures.','Riversource Capital serves UHNIs, Family Offices, Corporates and Institutional Investors, providing access to selectively sourced private-market opportunities.']},
+ {t:'text',h3:'Investment & Transaction Capabilities',p:['Riversource Capital brings together capabilities across the entire investment lifecycle, from opportunity identification and underwriting to transaction structuring, execution, portfolio management, value creation and exit.']},
+ {t:'fig',img:'ig-pillars',w:907,k:'grid',h:'Four pillars of our investment strategy',items:[['Alternative Investments','Private credit, structured investments, special situations and bespoke investment opportunities.'],['Real Assets & Real Estate','Asset-backed investments, real estate opportunities, development-led investments and strategic real estate transactions.'],['Investment Management','Proprietary origination, investment evaluation, due diligence, underwriting, structuring, portfolio management and divestment.'],['Divestments & Exit Management','Exit strategy formulation, divestment planning, transaction structuring, negotiation and execution, portfolio realisation and timely distribution of investment proceeds to investors.']]},
+ {t:'text',h:'Investment Approach',p:['Riversource Capital follows a transaction-oriented and asset-backed investment approach, combining rigorous investment evaluation with active engagement throughout the investment lifecycle.','The platform focuses on capital preservation, downside protection, risk-adjusted returns and long-term value creation, with investment decisions supported by detailed underwriting, robust structuring and active portfolio oversight.']},
+ {t:'links',items:[['domestic','Domestic Fund','India Asset Growth Fund IV'],['intl','International Fund','India Realty Asset Fund (Feeder Fund)']]}]},
+domestic:{t:'Domestic Fund',parent:'svc',ban:BOARD,sum:'India Asset Growth Fund IV and our successfully exited funds.',s:[
+ {t:'text',eb:'Active Fund',h:'India Asset Growth Fund IV',p:['India Asset Growth Fund IV (IAGF IV) is a irrevocable trust under process to be approved as a SEBI-registered Category II Alternative Investment Fund managed by Riversource Capital Advisory LLP, focused on opportunities across Indian real estate, private credit, structured investments and special situations.','The Fund Scheme will pursue an asset-backed, transaction-oriented investment strategy, combining disciplined underwriting, bespoke structuring and active portfolio management to seek capital preservation, downside protection and value creation.']},
+ {t:'fig',img:'ig-domestic',k:'fund',h:'The fund, in seven essentials',items:[['Scheme Corpus','₹1,000 crore','₹10,000,000,000'],['Scheme Term','Six years',''],['Hurdle Rate','12%','annualised'],['Target Return','24%','annualised']],facts:[['Investment Focus','Real Estate & Structured Investments'],['Investment Strategy',FUNDSTRAT],['Fund Status','Under Approval Process']]},
+ {t:'text',h:'Successfully Exited Funds',p:['Its fully owned entity Riversource Capital Advisors and Managers LLP (erstwhile known as Essel Finance Advisors and Managers LLP) managed India-focused regulated category II Alternative Investment Funds with experience across real assets, structured investments, special situations and real estate.']},
+ {t:'cards',k:'plain',h:'Investment Philosophy',p:['The Manager was guided by four core principles:'],items:[['','Selective Origination','Identifying differentiated, asset-backed opportunities'],['','Disciplined Underwriting','Assessing asset quality, cash flows, security and downside protection'],['','Active Portfolio Management','Protecting and enhancing value through active engagement'],['','Exit Discipline','Executing appropriate divestment strategies for value realisation']]},
+ {t:'funds',items:[['India Asset Growth Fund','Exited',['India Asset Growth Fund (IAGF) Reg # IN/AIF2/12-13/0037 a SEBI-registered Category II Alternative Investment Fund managed by Riversource Capital Advisors and Managers LLP (erstwhile Essel Finance Advisors and Managers LLP), focused on opportunities across Indian real estate, private credit, structured investments and special situations.','The Fund completed its investment and divestment cycle. IAGF has completed its investment lifecycle, and its SEBI registration was subsequently surrendered and accepted by SEBI in Sep 2026.']],['India Asset Growth Fund II','Exited',['India Asset Growth Fund II (IAGF II) Reg # IN/AIF2/15-16/0212 a SEBI-registered Category II Alternative Investment Fund managed by Riversource Capital Advisors and Managers LLP (erstwhile know as Essel Finance Advisors and Managers LLP), focused on opportunities across Indian real estate, structured investments, private credit and special situations.','The Fund followed a disciplined, asset-backed investment strategy, with emphasis on structured transactions, downside protection, active portfolio management and value creation across the investment lifecycle.','The Fund completed its investment and divestment cycle. IAGF has completed its investment lifecycle, and its SEBI registration was subsequently surrendered and accepted by SEBI in Sep 2026.']]]}]},
+intl:{t:'International Fund',parent:'svc',ban:BOARD,sum:'India Realty Asset Fund (Feeder Fund), through GIFT City.',s:[
+ {t:'text',eb:'Active Fund',h:'India Realty Asset Fund (Feeder Fund)',p:['India realty Asset Fund is a irrevocable trust having in-principal approval as a IFSCA-registered Category II Alternative Investment Fund managed by Riversource Asset Management IFSC Pvt Ltd, focused on opportunities across real estate, private credit, structured investments and special situations.','The Fund Scheme will pursue an asset-backed, transaction-oriented investment strategy, combining disciplined underwriting, bespoke structuring and active portfolio management to seek capital preservation, downside protection and value creation.']},
+ {t:'fig',img:'ig-intl',k:'fund',h:'The fund, in seven essentials',items:[['Scheme Corpus','$100 million','$100,000,000'],['Scheme Term','Eight years',''],['Hurdle Rate','8%','annualised'],['Target Return','16%','annualised']],facts:[['Investment Focus','Real Estate & Structured Investments'],['Investment Strategy',FUNDSTRAT],['Fund Status','In Principal Approval / Final Approval is awaited']]}]},
+gpc:{t:'Global Private Client',parent:'svc',ban:BOARD,sum:'Curated Access to Global Private Markets',s:[
+ {t:'text',h:'Global Private Client',sub:'Curated Access to Global Private Markets',p:['Riversource Asset Management is a specialised private-client platform providing select investors and families with access to curated investment opportunities across real assets, private credit, structured investments, special situations and other alternative assets.','Built on Riversource Asset Management’s investment experience and proprietary market access, the platform is designed for sophisticated investors seeking institutional-quality opportunities, independent investment perspectives and bespoke solutions beyond traditional wealth management.','Our approach is relationship-led and highly selective. We work closely with private clients, entrepreneurs, family offices and institutions to understand their investment objectives, risk parameters, liquidity requirements and long-term capital priorities, and curate opportunities accordingly.','Through our platform, clients gain access to opportunities that may traditionally be available only through institutional networks, alongside the investment discipline and transaction expertise of an alternative asset manager']},
+ {t:'fig',img:'ig-gpc',k:'grid',h:'Our Approach',items:[['Curated Opportunities','Selective access to proprietary and transaction-led opportunities identified through Riversource Capital’s investment network and market relationships.'],['Independent Perspective','An investment-led approach focused on underwriting, structuring, downside protection and long-term value creation rather than product distribution.'],['Bespoke Solutions','Investment solutions structured around the individual requirements of each client, including capital preservation, income generation, growth and diversification.'],['Global Private Client Network','Connecting Indian and international private capital with differentiated investment opportunities across markets and asset classes.']],note:['Beyond Traditional Wealth Management','Riversource Capital Global Private Client is founded on the belief that sophisticated private capital requires more than access to financial products. It requires access, selectivity, structuring expertise and informed investment judgment.']}]},
+bpa:{t:'Business & Promoter Advisory',parent:'svc',ban:BOARD,sum:'Strategic Stewardship for Businesses, Promoters & Families',s:[
+ {t:'text',h:'Business & Promoter Advisory',sub:'Strategic Stewardship for Businesses, Promoters & Families',p:['Riversource Capital provides discreet, high-touch advisory to promoters, entrepreneurs, family-owned enterprises and business families at important moments in the evolution of their businesses and ownership structures.','Our work extends beyond conventional consulting. We engage with promoters on matters that are often deeply interconnected — business growth, restructuring, professionalisation, ownership transition, succession and generational change. Drawing upon our experience across capital, investments, real assets, transactions and business situations, we bring an owner’s perspective to complex strategic decisions and help families and businesses navigate their next chapter with greater clarity and confidence.','Advisory Across Generations – Businesses evolve. Markets change. Leadership transitions. Family structures become more complex.','We help promoters prepare for these transitions while preserving the entrepreneurial legacy, institutional knowledge and economic value that have been built over generations.']},
+ {t:'fig',img:'ig-bpa',k:'grid',h:'Our Advisory',items:[['Growth & Strategic Expansion','Defining the next phase of growth, evaluating new opportunities, entering new markets and developing strategies for sustainable value creation.'],['Business Transformation & Re-engineering','Reassessing established businesses, operating models and organisational structures to create more efficient, scalable and future-ready enterprises.'],['Restructuring & Renewal','Supporting businesses through periods of financial, operational or strategic change, with a focus on restoring resilience, improving capital efficiency and positioning the enterprise for its next phase.'],['Promoter & Family Enterprise Advisory','Providing an independent perspective on strategic, ownership and organisational matters while helping promoters align business objectives with long-term family priorities.'],['Succession & Leadership Transition','Helping families thoughtfully prepare for the transition of leadership and ownership from one generation to the next, including governance, roles, responsibilities and transition frameworks.'],['Generational Re-engineering','Facilitating the evolution of family enterprises across generations — balancing legacy with modernisation, family interests with business requirements, and continuity with new leadership.']]},
+ {t:'text',h:'The Private-Office Approach',p:['Our engagements are intentionally selective, confidential and relationship-led. We work closely with a limited number of promoters and families, often alongside their existing legal, tax, financial and professional advisers. Our role is to provide an independent strategic perspective, bring together the relevant stakeholders and help translate complex issues into considered decisions and actionable outcomes.','We believe enduring businesses are built not merely through growth, but through thoughtful stewardship of capital, people, ownership and legacy.','Riversource Capital serves as a strategic partner to those seeking to preserve what has been built, strengthen what exists and thoughtfully shape what comes next.']}]},
+philosophy:{t:'Our Philosophy',ban:BOARD,sum:'Private Capital | Curated Opportunities | Long-Term Relationships',s:[
+ {t:'text',h:'Our Philosophy',sub:'Private Capital | Curated Opportunities | Long-Term Relationships',p:['We seek to build enduring relationships with a select group of private clients and families, acting as a trusted investment partner across changing market cycles and evolving capital requirements.','Riversource Capital Global Private Client combines proprietary access, institutional investment expertise and personalised engagement to create a distinctive private-capital experience.']},
+ {t:'login',img:'phil',v1only:1},
+ {t:'split',img:'phil',rev:1,h:'Existing clients',p:['Portfolio updates, statements and fund documents are available through the secure client portal.'],cta:['login','Client Login'],v1skip:1}]},
+principles:{t:'Principles',ban:'banner-office',sum:'Six principles that guide every decision we make.',s:[
+ {t:'cards',k:'round',h:'Riversource Principles',center:1,items:[['ic-a','Integrity First','Trust is our foundation. We act with transparency, accountability, and ethical responsibility in every decision we make for our investors, partners, and the communities we serve.'],['ic-b','Partnership Over Profit','We invest in relationships, not just returns. Our success is measured not only by financial outcomes but by the strength of the partnerships we foster and the positive change we help create.'],['ic-c','Data-Driven, Human-Centered','While we leverage rigorous analysis and modern tools, we never forget that investment impacts people’s lives. We combine technical precision with real-world empathy.'],['ic-d','Stewardship with Purpose','Capital is a powerful tool. We see it as our responsibility to channel it toward businesses and ideas that not only generate returns but also contribute meaningfully to society and the environment.'],['ic-e','Value Through Discipline','We are patient investors who apply rigorous due diligence, proactive portfolio management, and capital discipline to create sustainable, long-term value across market cycles.'],['ic-f','Precision in Structure, Purpose in Strategy','We specialize in solving complexity from bespoke debt instruments to equity recapitalizations with tailored financial solutions that align risk, return, and real-world objectives.']]}]},
+contact:{t:'Speak to an Expert',sum:'Riversource Capital : Partnering for Your Success',img:'about-1',s:[{t:'contact'}]},
+login:{t:'Client Login',sum:'Secure access for Riversource clients.',img:'phil',s:[{t:'login',img:'phil'}]}
+};
+const OFF=[['Mumbai','RIVERSOURCE CAPITAL PRIVATE LIMITED','Office No – 404 – 05, Sentinel, Central Avenue, Hiranandani Gardens, Panchkutir Ganesh Nagar, Powai, Mumbai, Maharashtra 400076','+91 22 6574 2400','info@riversourcecap.com'],['GIFT CITY','RIVERSOURCE ASSET MANAGEMENT IFSC PRIVATE LIMITED','Unit No FF 31 Pragya, Accelerator, Block -15, Gift City, Gandhi Nagar, Gandhinagar, Gujarat, India, 382355','+91-8655703916','infoifsc@riversourcecap.com']];
+const esc=t=>t.replace(/&(?!amp;)/g,'&amp;');
+const P=a=>(a||[]).map(x=>`<p>${esc(x)}</p>`).join('');
+const L=(v,p)=>`#${v}-${p}`;
+const R=(d,i)=>` data-r style="--d:${(i||0)*.1}s"`;
+
+/* ---------- Variant 1 renderers: match the live Divi pages ---------- */
+const V1={
+ split:(s,v)=>`<section class="sec${s.top?'':''}"><div class="w sp${s.rev?' rev':''}"><div>${s.eb?`<div class="eb">${s.eb}</div>`:''}${s.top?`<h1>${esc(s.h)}</h1>`:`<h2>${esc(s.h)}</h2>`}${P(s.p)}${s.li?`<ul>${s.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${s.p2?`<p>${s.p2}</p>`:''}</div><div class="im${s.bleed?' bleed':''}" style="--ar:${s.ar||'4/3'}"><img src="${I(s.img)}" alt=""></div></div></section>`,
+ cards:(s)=>`<section class="sec${s.center?' center':''}"><div class="w"><h2>${esc(s.h)}</h2>${P(s.p)}${s.sub?`<p class="sub">${s.sub}</p>`:''}<div class="cards${s.k==='brand'?' brand':''}">${s.items.map((c,i)=>`<div class="cd">${s.k==='num'?`<div class="n">${i+1}.</div>`:s.k==='round'?`<div class="round"><img src="${I(c[0])}" alt=""></div>`:c[0]?`<img class="ic" src="${I(c[0])}" alt="">`:''}<div><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p></div></div>`).join('')}</div>${s.after?`<p style="margin-top:28px">${s.after}</p>`:''}</div></section>`,
+ people:(s)=>`<section class="sec"><div class="w"><h2${s.k==='board'?' class="h2b"':''}>${s.h}</h2><div class="ppl">${s.items.map(p=>`<div class="pp"><img src="${I(p[0])}" alt="${p[1]}"><div class="b"><h3>${p[1]}</h3>${s.k==='board'?'':`<div class="r">${esc(p[2])}</div>`}<p>${p[3]}</p><a class="rm" href="#">Read more</a></div></div>`).join('')}</div></div></section>`,
+ list:(s)=>`<section class="sec"><div class="w"><h3 style="font:700 18px Montserrat,sans-serif">${esc(s.h)}</h3><ul class="l2c">${s.li.map(x=>`<li>${x}</li>`).join('')}</ul></div></section>`,
+ text:(s)=>`<section class="sec nb" style="padding:40px 0 8px"><div class="w">${s.eb?`<div class="eb">${s.eb}</div>`:''}${s.h?`<h2 style="font-size:32px">${esc(s.h)}</h2>`:''}${s.h3?`<h3 style="font:700 16px Montserrat,sans-serif">${esc(s.h3)}</h3>`:''}${s.sub?`<p class="sub">${esc(s.sub)}</p>`:''}${P(s.p)}</div></section>`,
+ fig:(s)=>`<div class="w fig"><img src="${I(s.img)}" alt="${esc(s.h)}" style="width:${s.w||1296}px"></div>`,
+ funds:(s)=>s.items.map(f=>`<section class="sec nb" style="padding:24px 0"><div class="w"><h2 style="font-size:28px">${f[0]}</h2>${P(f[2])}</div></section>`).join(''),
+ links:()=>'',
+ login:(s)=>`<section class="lg"><img src="${I(s.img)}" alt="World map wall in the Riversource office"><form data-form="Login is not connected in this preview."><h2 style="font-size:28px;margin:0">Client Login</h2><input aria-label="Username" placeholder="User Name" autocomplete="username"><input type="password" aria-label="Password" placeholder="Password" autocomplete="current-password"><button class="btng">Login →</button><div class="msg" role="status"></div></form></section>`,
+ contact:()=>`<section class="sec nb ct"><div class="w"><div class="eb">Get Started</div><h1>Riversource Capital : Partnering for Your Success</h1><form data-form="Thank you. This is a design preview, so no message was sent."><div class="row"><label>First Name<input autocomplete="given-name"></label><label>Last Name<input autocomplete="family-name"></label><label>Email Address<input type="email" autocomplete="email"></label><label>Phone Number<input type="tel" autocomplete="tel"></label></div><label style="margin-top:28px">Message<textarea></textarea></label><div style="display:flex;justify-content:flex-end;margin-top:20px"><button class="btnb">Leave us a Message →</button></div><div class="msg" role="status"></div></form></div></section><section class="reach"><div class="w row"><h2>REACH US AT</h2>${OFF.map(o=>`<div><b style="margin-top:0">${o[0]}</b><p>${o[1]}</p><p>${o[2]}</p><b>Phone</b><p>${o[3]}</p><b>Email</b><p>${o[4]}</p></div>`).join('')}</div></section>`
+};
+function page1(k,p){const ban=p.ban?`<div class="ban" style="--img:url('${I(p.ban)}')">${p.bt?`<h1>${p.t}</h1>`:''}</div>`:'';
+ return `<div class="i1${p.ban?'':' pad'}">${ban}${p.s.filter(s=>!s.v1skip).map(s=>V1[s.t](s)).join('')}${p.ban?'<div style="height:64px"></div>':''}</div>`}
+
+/* ---------- Variant 2 renderers: Arcano direction ---------- */
+const V2={
+ split:(s,v)=>`<section class="sec${s.top?' wh':''}"><div class="w sp${s.rev?' rev':''}"><div>${s.eb?`<div class="tag">${s.eb}</div>`:''}<h2${R()}>${esc(s.h)}</h2>${(s.p||[]).map((x,i)=>`<p${R(0,i+1)}>${esc(x)}</p>`).join('')}${s.li?`<ul class="ln">${s.li.map(x=>`<li data-r>${x}</li>`).join('')}</ul>`:''}${s.p2?`<p>${s.p2}</p>`:''}${s.cta?`<a class="cta" href="${L(v,s.cta[0])}" style="margin-top:12px">${s.cta[1]} <span aria-hidden="true">→</span></a>`:''}</div><div class="im" data-r><img src="${I(s.img)}" alt=""></div></div></section>`,
+ cards:(s)=>`<section class="sec${s.k==='round'||s.k==='num'?' dk':' wh'}"><div class="w"><h2${R()}>${esc(s.h)}</h2>${P(s.p)}${s.sub?`<p class="sub">${s.sub}</p>`:''}<div class="grid">${s.items.map((c,i)=>`<div class="it"${R(0,i)}><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p></div>`).join('')}</div>${s.after?`<p style="margin-top:48px" data-r>${s.after}</p>`:''}</div></section>`,
+ people:(s)=>`<section class="sec"><div class="w"><h2${R()}>${s.h}</h2><div class="ppl">${s.items.map((p,i)=>`<div class="pp"${R(0,i)}><div class="ph"><img src="${I(p[0])}" alt="${p[1]}"></div><h3>${p[1]}</h3><div class="r">${esc(p[2])}</div><p>${p[3]}</p></div>`).join('')}</div></div></section>`,
+ list:(s)=>`<section class="sec wh"><div class="w cols"><h2${R()}>${esc(s.h)}</h2><ul class="ln">${s.li.map((x,i)=>`<li${R(0,i%4)}>${x}</li>`).join('')}</ul></div></section>`,
+ text:(s)=>`<section class="sec"><div class="w cols"><div>${s.eb?`<div class="tag">${s.eb}</div>`:''}${s.h||s.h3?`<h2${R()}>${esc(s.h||s.h3)}</h2>`:''}${s.sub?`<p class="sub">${esc(s.sub)}</p>`:''}</div><div>${(s.p||[]).map((x,i)=>i===0&&x.length<230?`<p class="lead"${R(0,1)}>${esc(x)}</p>`:`<p${R(0,i+1)}>${esc(x)}</p>`).join('')}</div></div></section>`,
+ fig:(s)=>s.k==='fund'?`<section class="sec dk"><div class="w"><h2${R()}>${esc(s.h)}</h2><div class="stats">${s.items.map((x,i)=>`<div class="st"${R(0,i)}><small>${x[0]}</small><b data-count="${esc(x[1])}">${esc(x[1])}</b><span>${x[2]||'&nbsp;'}</span></div>`).join('')}</div><div class="facts">${s.facts.map((x,i)=>`<div${R(0,i)}><small>${x[0]}</small>${esc(x[1])}</div>`).join('')}</div></div></section>`
+  :`<section class="sec wh"><div class="w"><h2${R()}>${esc(s.h)}</h2><div class="grid">${s.items.map((c,i)=>`<div class="it"${R(0,i%3)}><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('')}</div>${s.note?`<div class="note" data-r><h3>${s.note[0]}</h3><p style="margin:0">${s.note[1]}</p></div>`:''}</div></section>`,
+ funds:(s)=>`<section class="sec"><div class="w"><h2${R()}>Fund track record</h2>${s.items.map(f=>`<div class="fund" data-r><div><div class="tag">${f[1]}</div><h3>${f[0]}</h3></div><div>${P(f[2])}</div></div>`).join('')}</div></section>`,
+ links:(s,v)=>`<section class="sec dk"><div class="w"><div class="grid">${s.items.map((l,i)=>`<a class="it" href="${L(v,l[0])}"${R(0,i)} style="color:#fff"><div class="tag">Active fund</div><h3>${l[1]}</h3><p>${l[2]} →</p></a>`).join('')}</div></div></section>`,
+ login:(s,v)=>`<section class="sec wh"><div class="w sp"><div class="im" data-r><img src="${I(s.img)}" alt="World map wall in the Riversource office"></div><form data-form="Login is not connected in this preview." data-r><h2>Client Login</h2><div><label for="u2">User name</label><input id="u2" autocomplete="username"></div><div><label for="pw2">Password</label><input id="pw2" type="password" autocomplete="current-password"></div><button class="cta">Log in <span aria-hidden="true">→</span></button><div class="msg" role="status"></div></form></div></section>`,
+ contact:(s,v)=>`<section class="sec wh"><div class="w cols"><form data-form="Thank you. This is a design preview, so no message was sent." data-r><div class="fr"><div><label for="f2">First name</label><input id="f2" autocomplete="given-name"></div><div><label for="l2">Last name</label><input id="l2" autocomplete="family-name"></div></div><div class="fr"><div><label for="e2">Email address</label><input id="e2" type="email" autocomplete="email"></div><div><label for="t2">Phone number</label><input id="t2" type="tel" autocomplete="tel"></div></div><div><label for="m2">Message</label><textarea id="m2"></textarea></div><button class="cta">Leave us a message <span aria-hidden="true">→</span></button><div class="msg" role="status"></div></form><div class="off">${OFF.map((o,i)=>`<div${R(0,i+1)}><div class="tag">${o[0]}</div><b>${o[1]}</b><p>${o[2]}</p><p>${o[3]}</p><p>${o[4]}</p></div>`).join('')}</div></div></section>`
+};
+function page2(k,p){const img=p.ban||p.img||'banner-board',par=p.parent==='svc'?'Services':p.parent==='about'?'About Us':'Riversource Capital';
+ return `<div class="i2"><header class="ban${p.ban?' strip':''}"><img src="${I(img)}" alt=""><div class="w"><div class="crumb">${par}</div><h1>${esc(p.t)}</h1><p>${esc(p.sum)}</p></div></header>${p.s.filter(s=>!s.v1only).map(s=>V2[s.t](s,'v2')).join('')}</div>`}
+
+/* ---------- Variant 3 renderers: Canva direction ---------- */
+const V3={
+ split:(s,v)=>`<section class="sp${s.rev?' rev':''}${s.top?'':' gd'}"><div class="tx"><h2${R()}>${esc(s.h)}</h2>${(s.p||[]).map((x,i)=>`<p${R(0,i+1)}>${esc(x)}</p>`).join('')}${s.li?`<ul class="ln">${s.li.map(x=>`<li data-r>${x}</li>`).join('')}</ul>`:''}${s.p2?`<p>${s.p2}</p>`:''}${s.cta?`<a class="cta" href="${L(v,s.cta[0])}" style="align-self:flex-start;background:#2547DD;color:#fff">${s.cta[1]} →</a>`:''}</div><div class="im"><img src="${I(s.img)}" alt="" data-px></div></section>`,
+ cards:(s)=>`<section class="sec${s.k==='num'?' cr':''}"><div class="w"><h2${R()}${s.center?' style="text-align:center"':''}>${esc(s.h)}</h2>${P(s.p)}${s.sub?`<p class="sub">${s.sub}</p>`:''}<div class="grid">${s.items.map((c,i)=>`<div class="it"${R(0,i%3)}>${c[0]?`<img src="${I(c[0])}" alt="">`:''}<h3>${esc(c[1])}</h3><p>${esc(c[2])}</p></div>`).join('')}</div>${s.after?`<p style="margin-top:36px" data-r>${s.after}</p>`:''}</div></section>`,
+ people:(s)=>`<section class="sec cr"><div class="w"><h2${R()}>${s.h}</h2><div class="ppl">${s.items.map((p,i)=>`<div class="pp"${R(0,i)}><img src="${I(p[0])}" alt="${p[1]}"><div class="b"><h3>${p[1]}</h3><div class="r">${esc(p[2])}</div><p>${p[3]}</p></div></div>`).join('')}</div></div></section>`,
+ list:(s)=>`<section class="sec gd"><div class="w"><h2${R()}>${esc(s.h)}</h2><ul class="ln" style="columns:2 300px;column-gap:48px">${s.li.map(x=>`<li style="break-inside:avoid">${x}</li>`).join('')}</ul></div></section>`,
+ text:(s)=>`<section class="sec"><div class="w">${s.eb?`<div class="tag">${s.eb}</div>`:''}${s.h||s.h3?`<h2${R()}>${esc(s.h||s.h3)}</h2>`:''}${s.sub?`<p class="sub">${esc(s.sub)}</p>`:''}${(s.p||[]).map((x,i)=>`<p${R(0,i+1)}>${esc(x)}</p>`).join('')}</div></section>`,
+ fig:(s)=>s.k==='fund'?`<section class="sec bl"><div class="w"><h2${R()}>${esc(s.h)}</h2><div class="stats">${s.items.map((x,i)=>`<div class="st"${R(0,i)}><small>${x[0]}</small><b data-count="${esc(x[1])}">${esc(x[1])}</b><span>${x[2]||'&nbsp;'}</span></div>`).join('')}</div><div class="facts">${s.facts.map((x,i)=>`<div${R(0,i)}><small>${x[0]}</small>${esc(x[1])}</div>`).join('')}</div></div></section>`
+  :`<section class="sec cr"><div class="w"><h2${R()}>${esc(s.h)}</h2><div class="grid">${s.items.map((c,i)=>`<div class="it"${R(0,i%3)}><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('')}</div>${s.note?`<div class="note" data-r style="background:#fff"><h3>${s.note[0]}</h3><p style="margin:0">${s.note[1]}</p></div>`:''}</div></section>`,
+ funds:(s)=>`<section class="sec"><div class="w"><h2${R()}>Fund track record</h2>${s.items.map(f=>`<div class="fund" data-r><div class="tag">${f[1]}</div><h3>${f[0]}</h3>${P(f[2])}</div>`).join('')}</div></section>`,
+ links:(s,v)=>`<section class="sec cr"><div class="w"><div class="grid">${s.items.map((l,i)=>`<a class="it" href="${L(v,l[0])}"${R(0,i)}><div class="tag">Active fund</div><h3>${l[1]}</h3><p>${l[2]} →</p></a>`).join('')}</div></div></section>`,
+ login:(s,v)=>`<section class="sp"><div class="im"><img src="${I(s.img)}" alt="World map wall in the Riversource office" data-px></div><div class="tx"><form data-form="Login is not connected in this preview."><h2>Client Login</h2><div><label for="u3">User name</label><input id="u3" autocomplete="username"></div><div><label for="pw3">Password</label><input id="pw3" type="password" autocomplete="current-password"></div><button class="btn">Log in →</button><div class="msg" role="status"></div></form></div></section>`,
+ contact:(s,v)=>`<section class="sec"><div class="w"><form data-form="Thank you. This is a design preview, so no message was sent." data-r><div class="fr"><div><label for="f3">First name</label><input id="f3" autocomplete="given-name"></div><div><label for="l3">Last name</label><input id="l3" autocomplete="family-name"></div></div><div class="fr"><div><label for="e3">Email address</label><input id="e3" type="email" autocomplete="email"></div><div><label for="t3">Phone number</label><input id="t3" type="tel" autocomplete="tel"></div></div><div><label for="m3">Message</label><textarea id="m3"></textarea></div><button class="btn">Leave us a message →</button><div class="msg" role="status"></div></form></div></section><section class="sec bl"><div class="w"><h2${R()}>Reach us at</h2><div class="off">${OFF.map((o,i)=>`<div${R(0,i)}><b>${o[0]}</b><p style="font-weight:600">${o[1]}</p><p>${o[2]}</p><p>${o[3]}</p><p>${o[4]}</p></div>`).join('')}</div></div></section>`
+};
+function page3(k,p){const img=p.ban||p.img||'banner-board';
+ return `<div class="i3"><div class="ban"><img src="${I(img)}" alt="" data-px></div><section class="band"><div class="w"><h1 data-r>${esc(p.t)}</h1><p data-r style="--d:.15s">${esc(p.sum)}</p></div></section>${p.s.filter(s=>!s.v1only).map(s=>V3[s.t](s,'v3')).join('')}</div>`}
+const PAGE={v1:page1,v2:page2,v3:page3};
+// phones get the 960px copies; only the first (banner) photo loads eagerly
+const SM=['rs-hero-1','rs-hero-2','rs-hero-3','banner-board','banner-office','about-2','p-ambreesh'];
+const SS=h=>{let n=0;return h.replace(/<img src="img\/([\w-]+)\.webp"/g,(m,f)=>{const full=/^(banner|rs-hero)/.test(f);let a=m;if(SM.includes(f))a+=` srcset="img/${f}-sm.webp 960w, img/${f}.webp ${f.startsWith('rs-')?1920:f.startsWith('banner')?1920:1600}w" sizes="${full?'100vw':'(min-width:900px) 50vw, 100vw'}"`;return a+(n++?' loading="lazy" decoding="async"':'')})};
+
+/* ---------- navigation markup ---------- */
+function navHTML(v,mobile){return NAV.map(([k,t,sub])=>{const a=`<a href="${L(v,k)}" data-p="${k}">${esc(t)}</a>`;
+ if(!sub)return a; const subs=sub.map(([sk,st,l])=>`<a href="${L(v,sk)}" data-p="${sk}"${l?' class="l2"':''}>${esc(st)}</a>`).join('');
+ return mobile?a+subs.replace(/<a href/g,'<a class="l2" href'):`<span class="dd">${k==='alt'?`<a href="${L(v,'alt')}" data-p="alt">Services</a>`:a}<span class="sub">${subs}</span></span>`}).join('')}
+$('#v2 nav.m').innerHTML=navHTML('v2').replace(/<a href="#v2-home"[^>]*>Home<\/a>/,'');
+$$('.v').forEach(v=>{$$('.brand, .hd .in>a:first-child',v).forEach(a=>a.setAttribute('href',L(v.id,'home')))});
+
+/* ---------- full-screen menu ---------- */
+const menu=(()=>{const m=$('#menu'),btn=$('#v2 .mbtn'),q=$('.msearch input',m),res=$('.mres',m);let last=null;
+ $$('.mtop,.mbig a,.mcol,.mbot',m).forEach((e,i)=>{e.classList.add('st');e.style.setProperty('--i',i)});
+ const open=()=>{last=document.activeElement;m.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('open')));btn.setAttribute('aria-expanded','true');document.documentElement.style.overflow='hidden';setTimeout(()=>$('.mclose',m).focus(),rm?0:350)};
+ const close=quiet=>{if(m.hidden)return;m.classList.remove('open');btn.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';q.value='';res.classList.remove('on');setTimeout(()=>{if(!m.classList.contains('open'))m.hidden=true},quiet||rm?0:900);if(!quiet&&last)last.focus()};
+ btn.addEventListener('click',open);$('.mclose',m).addEventListener('click',()=>close());
+ m.addEventListener('click',e=>{if(e.target.closest('a'))close(true)});
+ addEventListener('keydown',e=>{if(m.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){const f=$$('a,button,input',m).filter(x=>x.offsetParent);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+ // page search across every page's text
+ const IDX=Object.entries(C).map(([k,p])=>[k,p.t,(p.parent==='svc'?'Services':p.parent==='about'?'About Us':''),JSON.stringify(p).toLowerCase()]).concat([['home','Home','','riversource capital home ethos forward momentum what we do']]);
+ q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();if(!t){res.classList.remove('on');return}
+  const hits=IDX.filter(x=>x[1].toLowerCase().includes(t)||x[3].includes(t)).sort((a,b)=>b[1].toLowerCase().includes(t)-a[1].toLowerCase().includes(t)).slice(0,6);
+  res.innerHTML=hits.length?hits.map(x=>`<a href="#v2-${x[0]}">${esc(x[1])}<small>${x[2]}</small></a>`).join(''):'<p>No pages match that search.</p>';res.classList.add('on')});
+ q.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=$('a',res);if(a){location.hash=a.getAttribute('href').slice(1);close(true)}}});
+ return {close}})();
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);count(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const watch=r=>$$('[data-r], .i2 .ban, .i2 .im',r).forEach(el=>io.observe(el));
+function count(el){$$('[data-count]',el.matches('[data-count]')?el.parentElement:el).forEach(b=>{const m=b.dataset.count.match(/^([^\d]*)([\d,]+)(.*)$/);if(!m||rm||b._c)return;b._c=1;const n=+m[2].replace(/,/g,''),t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-k,3);b.textContent=m[1]+Math.round(n*e).toLocaleString('en-IN')+m[3];if(k<1)requestAnimationFrame(f)})(t0)})}
+watch(document);
+
+/* ---------- router: #v1, #v2-about, #v3-contact ---------- */
+let cur='',curP='';
+function show(h){
+ let [v,p]=(h||'').split('-');v='v2';if(!C[p])p='home';
+ if(p==='login'&&v==='v1')p='philosophy';
+ const vEl=$('#'+v),home=$('.home',vEl),inn=$('.inner',vEl);
+ if(v!==cur||p!==curP){
+  $$('.v').forEach(x=>x.classList.toggle('on',x===vEl));
+  $$('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  home.hidden=p!=='home';inn.hidden=p==='home';
+  if(p!=='home'){inn.innerHTML=SS(PAGE[v](p,C[p]));watch(inn);$$('form[data-form]',inn).forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();$('.msg',f).textContent=f.dataset.form}))}
+  $$('[data-p]',vEl).forEach(a=>a.classList.toggle('cur',a.dataset.p===p||(p!=='home'&&C[p]&&C[p].parent==='svc'&&a.dataset.p==='alt'&&!a.closest('.sub'))||(p==='team'&&a.dataset.p==='about'&&!a.closest('.sub'))));
+  menu.close(true);$$('#menu [data-p]').forEach(a=>a.classList.toggle('cur',a.dataset.p===p));
+  cur=v;curP=p;scrollTo({top:0,behavior:'instant'});
+  sliders.forEach(s=>s.v===v&&p==='home'?s.start():s.stop());
+  document.title=p==='home'?'Riversource Capital':C[p].t+' | Riversource Capital';
+ }
+ onScroll();
+}
+$$('.sw button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.v+(curP&&curP!=='home'?'-'+curP:'')}));
+
+/* ---------- scroll effects ---------- */
+function onScroll(){
+ const y=scrollY,vEl=$('#'+cur);if(!vEl)return;
+ const solid=cur==='v1'&&curP!=='home'&&!(C[curP]&&C[curP].ban);
+ $$('.hd',vEl).forEach(h=>h.classList.toggle('s',y>40||solid));
+ if(cur==='v2'&&curP==='home')words();
+ if(!rm)$$('.on [data-px]').forEach(img=>{const r=img.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;img.style.setProperty('--py',((r.top+r.height/2-innerHeight/2)*-.06).toFixed(1)+'px')});
+}
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;onScroll()})}},{passive:true});
+$$('[data-top]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behavior:rm?'instant':'smooth'})));
+$$('.v').forEach(v=>{const d=$('.drawer',v);if(!d)return;const set=o=>{d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o)};
+ $$('[data-open]',v).forEach(b=>b.addEventListener('click',()=>set(true)));d.addEventListener('click',e=>{if(e.target.closest('a, [data-close]'))set(false)})});
+
+/* ---------- v2 home statement: words light up on scroll ---------- */
+const wp=$('#v2 .words');wp.innerHTML=wp.textContent.split(/\s+/).map(w=>'<span>'+w.replace(/&/g,'&amp;')+'</span> ').join('');
+const ws=$$('span',wp);
+function words(){const r=wp.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(p*ws.length);ws.forEach((s,i)=>s.classList.toggle('lit',rm||i<n))}
+
+/* ---------- hero sliders: always move right to left ---------- */
+const ease=t=>1-Math.pow(1-t,4);
+function Slider(root,v){
+ const tr=$('.slides',root),sl=$$('.slide',tr),bars=$$('.bars button',root),N=sl.length-1,DUR=6500;let i=0,timer=0,busy=false;
+ const mark=()=>{sl.forEach((s,k)=>s.classList.toggle('cur',k===i||(i===0&&k===N)));bars.forEach((b,k)=>{b.classList.remove('cur');void b.offsetWidth;b.classList.toggle('cur',k===i%N)})};
+ function go(to){if(busy)return;busy=true;const from=tr.scrollLeft,target=to*tr.clientWidth,t0=performance.now(),D=rm?1:1400;tr.classList.add('anim');
+  (function f(t){const k=Math.min(1,(t-t0)/D);tr.scrollLeft=from+(target-from)*ease(k);if(k<1)return requestAnimationFrame(f);if(to===N){to=0;tr.scrollLeft=0}i=to;busy=false;tr.classList.remove('anim');mark()})(t0);i=to===N?0:to;mark()}
+ const next=()=>go(i+1),prev=()=>{if(i===0){tr.scrollLeft=N*tr.clientWidth;i=N}go(i-1)};
+ const start=()=>{stop();mark();if(!rm)timer=setInterval(next,DUR)},stop=()=>clearInterval(timer);
+ $('[data-next]',root).addEventListener('click',()=>{next();start()});$('[data-prev]',root).addEventListener('click',()=>{prev();start()});
+ bars.forEach((b,k)=>b.addEventListener('click',()=>{go(k);start()}));
+ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();next();start()}if(e.key==='ArrowLeft'){e.preventDefault();prev();start()}});
+ root.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')stop()});root.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&cur===v&&curP==='home')start()});
+ let st=0;tr.addEventListener('scroll',()=>{if(busy)return;clearTimeout(st);st=setTimeout(()=>{const k=Math.round(tr.scrollLeft/tr.clientWidth);if(k===N){tr.scrollLeft=0;i=0}else i=k;mark();if(cur===v&&curP==='home')start()},140)},{passive:true});
+ addEventListener('resize',()=>{tr.scrollLeft=i*tr.clientWidth});return {v,start,stop}}
+const sliders=[Slider($('#v2 .hero'),'v2')];
+
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+
+</body>
+</html>
