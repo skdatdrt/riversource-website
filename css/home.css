@@ -76,6 +76,11 @@
   display: block;
   color: var(--gold2);
 }
+#v2 .hero h1.tagl {
+  font-size: clamp(38px, 5vw, 84px);
+  line-height: 1.04;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
 #v2 .hero .cap p {
   position: relative;
   isolation: isolate;
@@ -179,6 +184,9 @@
   }
   #v2 .hero h1 {
     font-size: clamp(38px, min(11svh, 7.4vw), 64px);
+  }
+  #v2 .hero h1.tagl {
+    font-size: clamp(24px, min(8svh, 4.6vw), 44px);
   }
   #v2 .hero .cap p {
     flex: 1 1 220px;
