@@ -20,7 +20,7 @@
     `<section class="sec dk"><div class="w">
 <h2 data-r style="--d:0s">Riversource Principles</h2>
 ${current === 'about' ? ' <p>' + intro + '</p>' : ''}
-<div class="grid">${Site.principles
+<div class="grid g3">${Site.principles
       .map(
         ([key, title, text], i) => `
 <div class="it" data-r style="--d:${i * 0.1}s">

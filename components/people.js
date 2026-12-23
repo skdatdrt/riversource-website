@@ -4,7 +4,7 @@
   function portrait(person) {
     const path = asset + 'img/' + person.photo;
     const srcset =
-      person.photo === 'p-ambreesh'
+      person.photo === 'p-ambreesh' || person.photo === 'p-mahendar'
         ? ` srcset="${path}-sm.webp 960w, ${path}.webp 1600w" sizes="(min-width:900px) 50vw, 100vw"`
         : '';
     return `<div class="ph"><img src="${path}.webp"${srcset} loading="lazy" decoding="async" alt="${esc(person.name)}"></div>`;
@@ -14,10 +14,10 @@
     mount(
       'founder',
       /* HTML */ `<section class="sec wh" id="s-founder">
+        <div class="w"><h2 class="fnd-h" data-r style="--d:0s">About the Founder</h2></div>
         <div class="w fnd">
           <a class="pp" href="${link('pvishnu')}" data-r style="--d:0s">${portrait(founder)}</a>
           <div data-r style="--d:0s">
-            <h2>About the Founder</h2>
             <h3>${esc(founder.name)}</h3>
             <div class="r">${esc(founder.role)}</div>
             <a class="pgo" href="${link('pvishnu')}">View profile <span aria-hidden="true">→</span></a>

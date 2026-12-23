@@ -29,7 +29,7 @@
           ><span class="fl"
             ><a href="${link('about')}">${esc(Site.navigation.find(([key]) => key === 'about')[1])}</a> ·
             <a href="${link('team')}">${esc(Site.navigation.find(([key]) => key === 'team')[1])}</a> ·
-            <a href="${link('alt')}">${esc(Site.navigation.find(([key]) => key === 'alt')[1])}</a> ·
+            <a href="${link('services')}">${esc(Site.navigation.find(([key]) => key === 'services')[1])}</a> ·
             <a href="${link('career')}">${esc(Site.navigation.find(([key]) => key === 'career')[1])}</a
             ><a
               class="li"

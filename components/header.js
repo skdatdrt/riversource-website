@@ -52,7 +52,7 @@
       key === current ||
       (key === 'team' && Object.hasOwn(Site.people, current)) ||
       (key === 'career' && Object.hasOwn(Site.roles, current)) ||
-      (key === 'alt' && Site.pages[current].includes('/services/') && !a.closest('.sub')) ||
+      (key === 'services' && Site.pages[current].includes('/services/') && !a.closest('.sub')) ||
       (key === 'about' && current === 'team');
     a.classList.toggle('cur', selected);
   });

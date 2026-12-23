@@ -12,7 +12,7 @@ Site.navigation = [
     ],
   ],
   [
-    'alt',
+    'services',
     'Services',
     [
       ['alt', 'Alternative Investment'],
