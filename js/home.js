@@ -100,12 +100,6 @@
         start();
       }
     });
-    root.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') stop();
-    });
-    root.addEventListener('pointerleave', (e) => {
-      if (e.pointerType === 'mouse') start();
-    });
     let st = 0;
     tr.addEventListener(
       'scroll',

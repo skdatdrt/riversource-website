@@ -6,6 +6,7 @@ const Site = (() => {
     home: 'index.html',
     about: 'pages/about.html',
     team: 'pages/management.html',
+    services: 'pages/services.html',
     alt: 'pages/services/alternative-investment.html',
     domestic: 'pages/services/domestic-fund.html',
     intl: 'pages/services/international-fund.html',
