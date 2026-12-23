@@ -1,0 +1,48 @@
+(() => {
+  const { mount, link, current, esc, asset } = Site;
+  const people = Site.people;
+  function portrait(person) {
+    const path = asset + 'img/' + person.photo;
+    const srcset =
+      person.photo === 'p-ambreesh'
+        ? ` srcset="${path}-sm.webp 960w, ${path}.webp 1600w" sizes="(min-width:900px) 50vw, 100vw"`
+        : '';
+    return `<div class="ph"><img src="${path}.webp"${srcset} loading="lazy" decoding="async" alt="${esc(person.name)}"></div>`;
+  }
+  if (current === 'team') {
+    const founder = people.pvishnu;
+    mount(
+      'founder',
+      /* HTML */ `<section class="sec wh" id="s-founder">
+        <div class="w fnd">
+          <a class="pp" href="${link('pvishnu')}" data-r style="--d:0s">${portrait(founder)}</a>
+          <div data-r style="--d:0s">
+            <h2>About the Founder</h2>
+            <h3>${esc(founder.name)}</h3>
+            <div class="r">${esc(founder.role)}</div>
+            <a class="pgo" href="${link('pvishnu')}">View profile <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>`,
+    );
+    for (const group of ['board', 'advisory']) {
+      mount(
+        group,
+        Object.entries(people)
+          .filter(([, p]) => p.group === group)
+          .map(
+            ([key, p], i) => `
+<a class="pp" href="${link(key)}" data-r style="--d:${i * 0.1}s">${portrait(p)}
+<h3>${esc(p.name)}</h3><div class="r">${esc(p.role)}</div><span class="pgo">View profile <span aria-hidden="true">→</span></span></a>`,
+          )
+          .join(''),
+      );
+    }
+  } else {
+    const person = people[current];
+    mount('portrait', portrait(person));
+    mount('person-name', esc(person.name));
+    mount('person-role', esc(person.role));
+    document.title = person.name + ' | Riversource Capital';
+  }
+})();
