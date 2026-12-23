@@ -1,0 +1,41 @@
+/* responsive refinements */
+html {
+  -webkit-text-size-adjust: 100%;
+  --content-width: 1240px;
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #v2 .sc {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 340px;
+  }
+  #v2 .i2 .ban:not(.pb) {
+    height: auto;
+    min-height: 100svh;
+    padding-top: 108px;
+  }
+  #v2 .hd .in {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+.i2 .ban.strip {
+  height: clamp(480px, 38vw, 72svh);
+  min-height: 0;
+}
+.i2 .ban.strip h1 {
+  max-width: 20ch;
+}
+@media (min-width: 1800px) {
+  #v2 .hd .in {
+    max-width: 1680px;
+  }
+  html {
+    --content-width: 1520px;
+  }
+  .i2 p,
+  #v2 .ft p {
+    font-size: 17px;
+  }
+}
