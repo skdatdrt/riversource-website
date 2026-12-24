@@ -31,7 +31,8 @@
   watch(document);
   const header = $('#v2 .hd');
   function onScroll() {
-    header.classList.toggle('s', scrollY > 40);
+    // pages without a photo banner keep the white header from the start
+    header.classList.toggle('s', scrollY > 40 || !!$('.i2 .ban.plain'));
     if (Site.words) Site.words();
   }
   let tick = false;
