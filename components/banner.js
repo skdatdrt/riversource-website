@@ -13,12 +13,21 @@
     ? ` srcset="${base}-sm.webp 960w, ${base}.webp ${responsive[0]}w" sizes="${responsive[1]}"`
     : '';
   const kind = image === 'team-hero' ? ' pb' : image.startsWith('banner-') ? ' strip' : '';
+  const cue = !!slot.content.querySelector('h1.vh');
   const position = current === 'team' ? ' style="object-position:50% 45%"' : '';
   mount(
     'banner',
     /* HTML */ `<header class="ban${kind}">
       <img src="${base}.webp" ${srcset} alt="" ${position} />
       <div class="w">${slot.innerHTML}</div>
+      ${cue ? '<button class="scue" type="button" aria-label="Scroll to content"><span>Scroll</span><i></i></button>' : ''}
     </header>`,
   );
+  // banners without a visible title get a small cue that there is more below
+  const button = document.querySelector('.ban .scue');
+  if (button)
+    button.addEventListener('click', () => {
+      const next = button.closest('.ban').nextElementSibling;
+      if (next) next.scrollIntoView({ behavior: 'smooth' });
+    });
 })();

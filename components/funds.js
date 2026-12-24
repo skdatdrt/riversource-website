@@ -5,7 +5,7 @@
     mount('fund-title', esc(fund.name) + (current === 'intl' ? ', through GIFT City.' : ''));
     mount(
       'fund-facts',
-      `<section class="sec dk" id="s-active"><div class="w">
+      `<section class="sec ffacts"><div class="w">
 <h2 data-r style="--d:0s">${esc(Site.fundFactsHeading)}</h2>
 <div class="stats">
 ${fund.values

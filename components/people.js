@@ -20,7 +20,8 @@
           <div data-r style="--d:0s">
             <h3>${esc(founder.name)}</h3>
             <div class="r">${esc(founder.role)}</div>
-            <a class="pgo" href="${link('pvishnu')}">View profile <span aria-hidden="true">→</span></a>
+            <p class="fnd-p">${esc(founder.intro)}</p>
+            <a class="pgo" href="${link('pvishnu')}">Know More <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>`,
@@ -33,7 +34,7 @@
           .map(
             ([key, p], i) => `
 <a class="pp" href="${link(key)}" data-r style="--d:${i * 0.1}s">${portrait(p)}
-<h3>${esc(p.name)}</h3><div class="r">${esc(p.role)}</div><span class="pgo">View profile <span aria-hidden="true">→</span></span></a>`,
+<h3>${esc(p.name)}</h3><div class="r">${esc(p.role)}</div><span class="pgo">Know More <span aria-hidden="true">→</span></span></a>`,
           )
           .join(''),
       );

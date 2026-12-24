@@ -4,7 +4,7 @@ Site.navigation = [
   ['about', 'About Us'],
   [
     'team',
-    'Management',
+    'Team',
     [
       ['team-founder', 'About the Founder'],
       ['team-board', 'Board of Directors'],
@@ -49,6 +49,8 @@ Site.people = {
     name: 'Vishnu Prakash Rathore',
     role: 'Managing Director and CEO',
     group: 'board',
+    intro:
+      'Vishnu Prakash Rathore, Managing Director and CEO of Riversource Capital, brings over two decades of experience across global wealth management, alternative investments, fixed income, private credit, structured transactions and Indian real estate.',
   },
   psanghmitra: {
     photo: 'p-sanghmitra',
