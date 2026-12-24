@@ -234,6 +234,9 @@
     serif;
   letter-spacing: -0.01em;
 }
+#v2 .words + .words {
+  margin-top: 0.7em;
+}
 #v2 .words span {
   opacity: 0.16;
   transition: opacity 0.5s var(--ease);
