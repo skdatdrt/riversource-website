@@ -279,7 +279,8 @@
 }
 /* back-to-back sections on the same background share one gap instead of two */
 .i2 .sec:not(.wh):not(.dk) + .sec:not(.wh):not(.dk),
-.i2 .sec.wh + .sec.wh {
+.i2 .sec.wh + .sec.wh,
+.i2 .sec.dk + .sec.dk {
   padding-top: clamp(24px, 4vh, 48px);
 }
 .i2 .fl,
@@ -1458,12 +1459,22 @@ ul.dl li::before {
     serif;
 }
 .i2 .fw-img {
-  display: none;
+  display: block;
   width: 100%;
-  height: clamp(160px, 22vw, 300px);
+  height: auto;
   margin-top: clamp(40px, 6vh, 64px);
-  object-fit: cover;
-  object-position: 50% 30%;
+}
+/* the skyline sits on the section's bottom edge */
+.i2 .sec.fw:has(.fw-img) {
+  padding-bottom: 0;
+}
+@media (max-width: 700px) {
+  /* a full-width strip is too thin on phones: show a taller centre crop */
+  .i2 .fw-img {
+    height: 110px;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
 }
 @media (max-width: 900px) {
   /* stacked: the line runs down the left through each node */
@@ -1885,8 +1896,13 @@ ul.dl li::before {
   }
 }
 /* About banner: the two brand lines set straight on the photo */
+.i2 .ban:has(.bnl) .w {
+  padding-bottom: clamp(24px, 4vh, 40px);
+}
 .i2 .ban .bnl {
   display: grid;
+  justify-content: start;
+  text-align: left;
   grid-template-columns: repeat(2, minmax(0, max-content));
   gap: 20px 0;
   text-shadow: 0 2px 18px rgba(15, 28, 51, 0.55);
@@ -1905,7 +1921,7 @@ ul.dl li::before {
 .i2 .ban .bnl b {
   display: block;
   font:
-    400 clamp(34px, 4vw, 60px)/1.05 Georgia,
+    400 24px/1.05 Georgia,
     'Times New Roman',
     serif;
   letter-spacing: -0.01em;
@@ -1915,13 +1931,16 @@ ul.dl li::before {
   display: block;
   max-width: 30ch;
   margin-top: 10px;
-  font-size: clamp(14px, 1.15vw, 17px);
-  line-height: 1.5;
+  font-size: 24px;
+  line-height: 1.35;
   color: rgba(255, 255, 255, 0.88);
 }
 @media (max-width: 640px) {
   .i2 .ban .bnl {
     grid-template-columns: 1fr;
+  }
+  .i2 .ban .bnl span {
+    font-size: 19px;
   }
   .i2 .ban .bnl p:first-child {
     padding-right: 0;
@@ -1931,6 +1950,32 @@ ul.dl li::before {
     margin: 0;
     border-left: 0;
     border-top: 1px solid rgba(217, 182, 95, 0.6);
+  }
+}
+/* About banner: the two brand lines side by side, divided by a gold rule; descriptions at 20px */
+.i2 .ban .bnl span {
+  max-width: 30ch;
+  font-size: 20px;
+  line-height: 1.35;
+}
+@media (max-width: 640px) {
+  /* phones: still side by side, at a size that fits two columns */
+  .i2 .ban .bnl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .i2 .ban .bnl p:first-child {
+    padding-right: 16px;
+  }
+  .i2 .ban .bnl p + p {
+    padding: 0 0 0 16px;
+    border-top: 0;
+    border-left: 1px solid rgba(217, 182, 95, 0.6);
+  }
+  .i2 .ban .bnl b {
+    font-size: 22px;
+  }
+  .i2 .ban .bnl span {
+    font-size: 14px;
   }
 }
 /* ===== One icon language site-wide =====
@@ -1999,6 +2044,163 @@ ul.dl li::before {
   .i2 .arc-f:hover .arc-i,
   .i2 .eth li:hover .eic,
   .i2 .grid .it:hover > .ico {
+    transform: none;
+  }
+}
+/* About Riversource Capital: all four facts in the same light style, two by two */
+.i2 .arc-g {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto;
+  column-gap: clamp(32px, 5vw, 72px);
+}
+.i2 .arc-g .arc-f:nth-child(n) {
+  grid-column: auto;
+  grid-row: auto;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 20px;
+  align-content: start;
+  justify-content: normal;
+  margin: 0;
+  padding: 28px 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid rgba(192, 159, 69, 0.45);
+}
+.i2 .arc-g .arc-f:nth-child(-n + 2) {
+  padding-top: 0;
+}
+.i2 .arc-g .arc-f:nth-child(n + 3) {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.i2 .arc-g .arc-f:nth-child(n) > *:not(.arc-i) {
+  grid-column: 2;
+}
+.i2 .arc-g .arc-f:nth-child(n) .arc-i {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  margin: 0;
+  background: none;
+  border: 0;
+  stroke: #c09f45;
+}
+.i2 .arc-g .arc-f:nth-child(n) .arc-l {
+  margin: 0 0 14px;
+  color: #7d6420;
+}
+.i2 .arc-g .arc-f:nth-child(n) .arc-n {
+  font-size: clamp(34px, 3vw, 46px);
+  color: #0f1c33;
+}
+.i2 .arc-g .arc-f:nth-child(n) p:last-child {
+  color: inherit;
+}
+@media (max-width: 700px) {
+  .i2 .arc-g {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .i2 .arc-g .arc-f:nth-child(n) {
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(192, 159, 69, 0.45);
+  }
+  .i2 .arc-g .arc-f:first-child {
+    padding-top: 0;
+  }
+  .i2 .arc-g .arc-f:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+/* About Riversource Capital: the four facts as one row of matching vertical blocks */
+.i2 .arc-g {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 0;
+  row-gap: 40px;
+}
+.i2 .arc-g .arc-f:nth-child(n) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 clamp(20px, 2.2vw, 36px);
+  border: 0;
+  border-left: 1px solid rgba(192, 159, 69, 0.45);
+}
+.i2 .arc-g .arc-f:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.i2 .arc-g .arc-f:last-child {
+  padding-right: 0;
+}
+.i2 .arc-g .arc-f:nth-child(n) .arc-i {
+  margin: 0 0 22px;
+}
+@media (max-width: 1000px) {
+  .i2 .arc-g {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .i2 .arc-g .arc-f:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .i2 .arc-g .arc-f:nth-child(even) {
+    padding-right: 0;
+  }
+}
+@media (max-width: 560px) {
+  .i2 .arc-g {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .i2 .arc-g .arc-f:nth-child(n) {
+    padding: 24px 0;
+    border-left: 0;
+    border-bottom: 1px solid rgba(192, 159, 69, 0.45);
+  }
+  .i2 .arc-g .arc-f:first-child {
+    padding-top: 0;
+  }
+  .i2 .arc-g .arc-f:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+/* Team intro copy set justified */
+.i2 .jst p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+/* About Riversource Capital: each fact on its own cream card, like Our Edge */
+.i2 .arc-g {
+  gap: 24px;
+}
+.i2 .arc-g .arc-f.arc-f:nth-child(n) {
+  padding: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: #f6f1e7;
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+.i2 .arc-g .arc-f.arc-f:nth-child(n):hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(15, 28, 51, 0.1);
+}
+@media (max-width: 560px) {
+  .i2 .arc-g {
+    gap: 16px;
+  }
+  .i2 .arc-g .arc-f.arc-f:nth-child(n) {
+    padding: 28px 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .i2 .arc-g .arc-f.arc-f:nth-child(n):hover {
     transform: none;
   }
 }
@@ -2093,5 +2295,49 @@ ul.dl li::before {
   }
   .i2 .ban:has(.scue) .w {
     padding-bottom: clamp(40px, 8vh, 80px);
+  }
+}
+/* profile pages: no photo, just a slim navy band carrying the name and role */
+.i2 .ban.plain {
+  height: auto;
+  min-height: 0;
+  background: #fff;
+  padding-top: calc(76px + clamp(32px, 6vh, 64px));
+}
+.i2 .ban.plain::after {
+  display: none;
+}
+.i2 .ban.plain .w {
+  padding-bottom: 0;
+}
+@media (max-width: 700px) {
+  .i2 .ban.plain {
+    padding-top: 60px;
+  }
+}
+/* profile pages: name and designation under the portrait, travelling with it */
+.i2 .bio-g .pcol {
+  position: sticky;
+  top: 110px;
+}
+.i2 .bio-g .pcol .ph {
+  position: static;
+}
+.i2 .bio-g .pnm {
+  margin: 20px 0 0;
+  font:
+    400 clamp(24px, 2.2vw, 32px)/1.2 Georgia,
+    'Times New Roman',
+    serif;
+  color: #0f1c33;
+}
+.i2 .bio-g .prl {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: #7d6420;
+}
+@media (max-width: 820px) {
+  .i2 .bio-g .pcol {
+    position: static;
   }
 }
