@@ -32,11 +32,11 @@
       <main class="inner">
         <div class="i2">
           <template data-component="banner" data-image="banner-board"><h1>Domestic Fund</h1></template>
-          <section class="sec">
+          <section class="sec" id="s-active">
             <div class="w cols">
               <div>
                 <div class="tag">Active Fund</div>
-                <h2 data-r style="--d: 0s" class=""><template data-component="fund-title"></template></h2>
+                <h2 data-r style="--d: 0s" class="fnm"><template data-component="fund-title"></template></h2>
               </div>
               <div>
                 <p data-r style="--d: 0.1s">
@@ -52,8 +52,9 @@
           <template data-component="fund-facts"></template>
           <section class="sec" id="s-exited">
             <div class="w">
+              <div class="tag" data-r>Exited Fund</div>
               <h2 data-r style="--d: 0s">Fund track record</h2>
-              <p data-r style="margin: 8px 0 24px">
+              <p class="trk" data-r style="margin: 8px 0 24px">
                 Its fully owned entity Riversource Capital Advisors and Managers LLP (erstwhile known as Essel
                 Finance Advisors and Managers LLP) managed India-focused regulated category II Alternative
                 Investment Funds with experience across real assets, structured investments, special
@@ -180,7 +181,7 @@
             <div class="w">
               <h2 data-r style="--d: 0s">Investment Philosophy</h2>
               <p>The Manager was guided by four core principles:</p>
-              <div class="grid g2">
+              <div class="grid g2 phil-g box">
                 <div class="it" data-r style="--d: 0s">
                   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="10.5" cy="10.5" r="6.5" />
