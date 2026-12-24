@@ -1,16 +1,20 @@
 (() => {
   const { $, $$, rm } = Site;
   /* ---------- v2 home statement: words light up on scroll ---------- */
-  const wp = $('#v2 .words');
-  wp.innerHTML = wp.textContent
-    .trim()
-    .split(/\s+/)
-    .map((w) => '<span>' + w.replace(/&/g, '&amp;') + '</span> ')
-    .join('');
-  const ws = $$('span', wp);
+  const wps = $$('#v2 .words');
+  wps.forEach((wp) => {
+    wp.innerHTML = wp.textContent
+      .trim()
+      .split(/\s+/)
+      .map((w) => '<span>' + w.replace(/&/g, '&amp;') + '</span> ')
+      .join('');
+  });
+  const ws = $$('#v2 .words span');
   function words() {
-    const r = wp.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
+    // the statement can span several paragraphs: light them as one block
+    const top = wps[0].getBoundingClientRect().top;
+    const height = wps[wps.length - 1].getBoundingClientRect().bottom - top;
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - top) / (height + innerHeight * 0.35)));
     const n = Math.round(p * ws.length);
     ws.forEach((s, i) => s.classList.toggle('lit', rm || i < n));
   }
