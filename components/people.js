@@ -41,9 +41,10 @@
     }
   } else {
     const person = people[current];
-    mount('portrait', portrait(person));
-    mount('person-name', esc(person.name));
-    mount('person-role', esc(person.role));
+    mount(
+      'portrait',
+      `<div class="pcol">${portrait(person)}<h1 class="pnm">${esc(person.name)}</h1><p class="prl">${esc(person.role)}</p></div>`,
+    );
     document.title = person.name + ' | Riversource Capital';
   }
 })();

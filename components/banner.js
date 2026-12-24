@@ -12,13 +12,13 @@
   const srcset = responsive
     ? ` srcset="${base}-sm.webp 960w, ${base}.webp ${responsive[0]}w" sizes="${responsive[1]}"`
     : '';
-  const kind = image === 'team-hero' ? ' pb' : image.startsWith('banner-') ? ' strip' : '';
-  const cue = !!slot.content.querySelector('h1.vh');
-  const position = current === 'team' ? ' style="object-position:50% 45%"' : '';
+  const kind = !image ? ' plain' : image.startsWith('banner-') ? ' strip' : '';
+  const cue = !!slot.content.querySelector('h1.vh') && current !== 'about';
+  const position = image === 'team-hero' ? ' style="object-position:50% 35%"' : '';
   mount(
     'banner',
     /* HTML */ `<header class="ban${kind}">
-      <img src="${base}.webp" ${srcset} alt="" ${position} />
+      ${image ? `<img src="${base}.webp" ${srcset} alt="" ${position} />` : ''}
       <div class="w">${slot.innerHTML}</div>
       ${cue ? '<button class="scue" type="button" aria-label="Scroll to content"><span>Scroll</span><i></i></button>' : ''}
     </header>`,

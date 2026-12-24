@@ -37,7 +37,7 @@ ${Object.entries(Site.funds)
 <div class="it fl" data-r style="--d:${i * 0.1}s">
 <h3><a href="${link(key)}">${esc(item.label)}</a></h3><p>${esc(item.name)}</p>
 <div class="flk"><a href="${link(key + '-active')}">Active Fund <span aria-hidden="true">→</span></a>
-${key === 'domestic' ? `<a href="${link('domestic-exited')}">${current === 'domestic' ? 'Funds' : 'Exited Funds'} <span aria-hidden="true">→</span></a>` : ''}
+${key === 'domestic' ? `<a href="${link('domestic-exited')}">Exited Fund <span aria-hidden="true">→</span></a>` : ''}
 </div></div>`,
   )
   .join('')}
