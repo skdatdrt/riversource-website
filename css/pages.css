@@ -1964,6 +1964,7 @@ ul.dl li::before {
     serif;
   letter-spacing: -0.01em;
   white-space: nowrap;
+  color: #7d6420;
 }
 .i2 .ban .bnl span {
   display: block;
@@ -2558,4 +2559,8 @@ ul.dl li::before {
   .i2 h2.ar {
     text-align: left;
   }
+}
+/* no paragraph ends on a single word: the browser balances the last lines */
+.i2 p {
+  text-wrap: pretty;
 }
