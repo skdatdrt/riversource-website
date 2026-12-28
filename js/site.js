@@ -22,6 +22,7 @@ const Site = (() => {
     jinvest: 'pages/careers/investments.html',
     jaccounts: 'pages/careers/accounts.html',
     pvishnu: 'pages/management/vishnu-prakash-rathore.html',
+    pvishnubd: 'pages/management/vishnu-prakash-rathore-director.html',
     psanghmitra: 'pages/management/sanghmitra-chouhan.html',
     pkanishk: 'pages/management/kanishk-chauhan.html',
     pambreesh: 'pages/management/ambreesh-baliga.html',

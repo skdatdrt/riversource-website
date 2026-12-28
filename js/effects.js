@@ -56,6 +56,27 @@
       $('.msg', f).textContent = f.dataset.form;
     }),
   );
+  // Arriving from another page with a section hash: land on it once the page and its images have settled.
+  if (location.hash.startsWith('#s-')) {
+    const land = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView({ behavior: 'instant' });
+    };
+    land();
+    addEventListener('load', () => requestAnimationFrame(land));
+    // lazy portraits above the target load late and push it down: keep landing until they settle or the reader scrolls
+    let settling = true;
+    const stop = () => {
+      settling = false;
+      ro.disconnect();
+    };
+    const ro = new ResizeObserver(() => settling && requestAnimationFrame(land));
+    ro.observe(document.body);
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) =>
+      addEventListener(t, stop, { once: true, passive: true }),
+    );
+    setTimeout(stop, 4000);
+  }
   // Smooth scrolling for local section links. Cross-page anchors use native navigation.
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a');
