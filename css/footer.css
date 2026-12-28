@@ -1,7 +1,7 @@
 #v2 .ft {
   background: #0a1426;
   color: #fff;
-  padding: clamp(80px, 12vh, 128px) clamp(20px, 4vw, 56px) 96px;
+  padding: clamp(80px, 12vh, 128px) clamp(20px, 4vw, 56px) 32px;
 }
 #v2 .ft .w {
   max-width: var(--content-width);

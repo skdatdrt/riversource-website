@@ -477,7 +477,7 @@
   display: block;
   margin: 10px 0 4px;
   font:
-    400 clamp(38px, 4vw, 58px)/1 Georgia,
+    400 clamp(30px, 3vw, 40px)/1 Georgia,
     'Times New Roman',
     serif;
   color: #fff;
@@ -1080,6 +1080,13 @@ ul.dl li::before {
   fill: #c09f45;
   stroke: none;
 }
+/* Domestic Fund: the divider between the active fund facts and the exited funds sits close to both */
+#s-exited {
+  padding-top: clamp(24px, 4vh, 40px);
+}
+#s-exited .brk {
+  margin-bottom: clamp(40px, 6vh, 56px);
+}
 /* Services landing: three service cards */
 .i2 .svl {
   display: grid;
@@ -1187,7 +1194,7 @@ ul.dl li::before {
 .i2 .vis-b .vis-s {
   margin: 28px 0 0;
   font:
-    italic 400 clamp(20px, 1.8vw, 26px)/1.35 Georgia,
+    italic 400 clamp(16px, 1.55vw, 22px)/1.35 Georgia,
     'Times New Roman',
     serif;
   color: var(--gold-dk, #7d6420);
@@ -1195,6 +1202,12 @@ ul.dl li::before {
 @media (max-width: 820px) {
   .i2 .vis .w {
     grid-template-columns: 1fr;
+  }
+}
+/* the Vision tagline sized to sit on one line; small phones let it wrap rather than shrink below 17px */
+@media (max-width: 820px) {
+  .i2 .vis-b .vis-s {
+    font-size: max(17px, min(22px, calc((100vw - 48px) / 31)));
   }
 }
 /* About: Our Ethos (moved from the homepage), sits directly above the principles */
@@ -1387,6 +1400,9 @@ ul.dl li::before {
   }
 }
 /* About: Our Framework, five pillars */
+.i2 .fw .fw-intro {
+  max-width: none;
+}
 .i2 .fw {
 }
 .i2 .fw .sub.fw-sub {
@@ -1404,7 +1420,7 @@ ul.dl li::before {
   position: absolute;
   top: 26px;
   left: calc(clamp(14px, 1.6vw, 24px) + 26px);
-  right: calc(20% - clamp(14px, 1.6vw, 24px) - 26px);
+  right: 0;
   height: 1px;
   background: rgba(192, 159, 69, 0.6);
 }
@@ -1508,6 +1524,28 @@ ul.dl li::before {
 }
 .i2 .fw-band {
   max-width: none;
+}
+/* Our Framework: neumorphic closing panel. Section and panel share #ECF0F3; a light shadow up-left and a cool shadow down-right raise it */
+.i2 .sec.fw {
+  background: #ecf0f3;
+}
+.i2 .fw .fw-band {
+  margin-top: clamp(40px, 6vh, 56px);
+  background: #ecf0f3;
+  color: #0f1c33;
+  border-radius: 24px;
+  hyphens: manual;
+  box-shadow:
+    18px 18px 30px #d1d9e6,
+    -18px -18px 30px #fff;
+}
+@media (max-width: 700px) {
+  .i2 .fw .fw-band {
+    border-radius: 18px;
+    box-shadow:
+      10px 10px 20px #d1d9e6,
+      -10px -10px 20px #fff;
+  }
 }
 /* Team page: banner without a visible title, founder intro, advisory write-up full width */
 .i2 .ban h1.vh {
@@ -1952,10 +1990,12 @@ ul.dl li::before {
     border-top: 1px solid rgba(217, 182, 95, 0.6);
   }
 }
-/* About banner: the two brand lines side by side, divided by a gold rule; descriptions at 20px */
+/* About banner: the two brand lines side by side, divided by a gold rule; descriptions at 18px */
 .i2 .ban .bnl span {
   max-width: 30ch;
-  font-size: 20px;
+  font-size: 18px;
+  text-align: justify;
+  hyphens: auto;
   line-height: 1.35;
 }
 @media (max-width: 640px) {
@@ -1972,7 +2012,7 @@ ul.dl li::before {
     border-left: 1px solid rgba(217, 182, 95, 0.6);
   }
   .i2 .ban .bnl b {
-    font-size: 22px;
+    font-size: 24px;
   }
   .i2 .ban .bnl span {
     font-size: 14px;
@@ -2339,5 +2379,183 @@ ul.dl li::before {
 @media (max-width: 820px) {
   .i2 .bio-g .pcol {
     position: static;
+  }
+}
+/* Our Framework: intro runs the full width of the pillars below it */
+.i2 .fw .w > p:not(.sub) {
+  max-width: none;
+}
+.i2 .fw .sub.fw-sub {
+  max-width: none;
+  text-align: center;
+}
+/* body copy is justified site-wide; centred or right-set lines keep their own alignment */
+.i2 p {
+  text-align: justify;
+  hyphens: auto;
+}
+.i2 .apr-it p,
+.i2 .apr-hub p {
+  text-align: inherit;
+}
+/* Domestic Fund: active → exited transition, a gold line draws across and a dot travels to "Exited funds" */
+#s-exited .flow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 clamp(40px, 6vh, 56px);
+  font: 600 12px/1 Montserrat, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7d6420;
+}
+#s-exited .flow b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+#s-exited .flow b:last-child {
+  opacity: 0.3;
+  transition: opacity 0.6s ease 1.5s;
+}
+#s-exited .flow .fl {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: rgba(192, 159, 69, 0.2);
+}
+#s-exited .flow .fl::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #c09f45;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s cubic-bezier(0.6, 0, 0.2, 1) 0.2s;
+}
+#s-exited .flow .fl i {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: #c09f45;
+  box-shadow: 0 0 0 5px rgba(192, 159, 69, 0.18);
+  transition: left 1.6s cubic-bezier(0.6, 0, 0.2, 1) 0.2s;
+}
+#s-exited .flow.in .fl::before {
+  transform: scaleX(1);
+}
+#s-exited .flow.in .fl i {
+  left: 100%;
+}
+#s-exited .flow.in b:last-child {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  #s-exited .flow .fl::before,
+  #s-exited .flow .fl i,
+  #s-exited .flow b:last-child {
+    transition: none;
+  }
+}
+@media (max-width: 520px) {
+  #s-exited .flow {
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+}
+/* Domestic Fund: Active Fund pill linked to Exited Fund pill down the left margin, rounded at both turns */
+.fx {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+}
+.fx svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-width: 1;
+}
+.fx .fx-t {
+  stroke: rgba(192, 159, 69, 0.25);
+}
+.fx .fx-f {
+  stroke: #c09f45;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.fx i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: #c09f45;
+  box-shadow: 0 0 0 5px rgba(192, 159, 69, 0.18);
+}
+/* Contact: Google Maps link under each office address */
+.off .odir {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: -10px 0 4px 30px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #7d6420;
+  transition: gap 0.5s var(--ease);
+}
+.off .odir:hover {
+  gap: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* banner titles kept on one line: sized to the banner's width */
+.i2 .ban .w:has(h1.one) {
+  container-type: inline-size;
+}
+.i2 .ban h1.one {
+  max-width: none;
+  white-space: nowrap;
+  font-size: min(96px, 8cqi);
+}
+/* every banner title shares one size: 80px on desktop, scaling down on smaller screens */
+.i2 .ban h1,
+.i2 .ban h1.lg,
+.i2 .ban h1.one {
+  font-size: clamp(40px, 6vw, 80px);
+}
+.i2 .ban h1.one {
+  white-space: normal;
+}
+.i2 .fw .sub.fw-sub {
+  font-size: clamp(20px, 5.2vw, 24px);
+}
+/* ===== Phones ===== */
+@media (max-width: 600px) {
+  /* justified copy in narrow cards opens wide gaps between words on phones; those read better ranged left */
+  .i2 .grid p,
+  .i2 .box p,
+  .i2 .arc p,
+  .i2 .fw-g p,
+  .i2 .phil-g p,
+  .i2 .svl p,
+  .i2 .fnd-p,
+  .i2 .ban .bnl span {
+    text-align: left;
+    hyphens: manual;
+  }
+  /* right-set headline beside its copy on desktop; on phones it sits above the copy */
+  .i2 h2.ar {
+    text-align: left;
   }
 }
