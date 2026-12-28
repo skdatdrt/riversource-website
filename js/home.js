@@ -3,11 +3,12 @@
   /* ---------- v2 home statement: words light up on scroll ---------- */
   const wps = $$('#v2 .words');
   wps.forEach((wp) => {
-    wp.innerHTML = wp.textContent
+    const parts = wp.textContent
       .trim()
       .split(/\s+/)
-      .map((w) => '<span>' + w.replace(/&/g, '&amp;') + '</span> ')
-      .join('');
+      .map((w) => '<span>' + w.replace(/&/g, '&amp;') + '</span>');
+    // the last four words stay together so the final line is never a lone word
+    wp.innerHTML = parts.slice(0, -4).concat(parts.slice(-4).join('\u00a0')).join(' ');
   });
   const ws = $$('#v2 .words span');
   function words() {

@@ -90,4 +90,41 @@
       target.scrollIntoView({ behavior: rm ? 'instant' : 'smooth' });
     }
   });
+  // Copy never ends on a short line: the last four words of each paragraph are kept together,
+  // so the final line always carries at least four words.
+  document.querySelectorAll('main p').forEach((p) => {
+    const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    let last = null,
+      n;
+    while ((n = w.nextNode())) if (n.data.trim()) last = n;
+    if (!last || p.textContent.trim().split(/\s+/).length < 8) return;
+    const m = last.data.match(/^([\s\S]*?)(\S+\s+\S+\s+\S+\s+\S+\s*)$/);
+    if (!m) return;
+    // a no-wrap span also stops hyphenation and hyphenated words from splitting the group
+    const tail = document.createElement('span');
+    tail.className = 'nw4';
+    tail.style.whiteSpace = 'nowrap';
+    tail._pre = m[1];
+    tail._words = m[2].trim().split(/\s+/);
+    tail._text = last;
+    last.data = m[1];
+    last.after(tail);
+  });
+  // keep as many of the last four words together as fit the column (4, then 3, then 2)
+  const fit4 = () =>
+    document.querySelectorAll('.nw4').forEach((t) => {
+      const w = t._words,
+        max = t.parentElement.clientWidth;
+      for (let k = 4; k >= 2; k--) {
+        t._text.data = t._pre + (k < 4 ? w.slice(0, 4 - k).join(' ') + ' ' : '');
+        t.textContent = w.slice(4 - k).join(' ');
+        if (t.getBoundingClientRect().width <= max) return;
+      }
+      t.style.whiteSpace = 'normal';
+    });
+  fit4();
+  // columns settle after fonts and images load, so measure again then
+  document.fonts.ready.then(fit4);
+  addEventListener('load', fit4);
+  addEventListener('resize', fit4, { passive: true });
 })();
