@@ -13,11 +13,11 @@
     'offices',
     Site.offices
       .map(
-        ({ city, company, address, phone, email }, i) => `
+        ({ city, company, address, map, phone, email }, i) => `
 <div data-r style="--d:${(i + 1) * 0.1}s">
 <div class="tag oc">${ico.pin}${esc(city)}</div><b>${esc(company)}</b>
 <p class="oi">${ico.building}<span>${esc(address)}</span></p>
-<a class="odir" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(address)}" target="_blank" rel="noopener" aria-label="Get directions to our ${esc(city)} office in Google Maps">Get directions <span aria-hidden="true">→</span></a>
+<a class="odir" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(map || address)}" target="_blank" rel="noopener" aria-label="Get directions to our ${esc(city)} office in Google Maps">Get directions <span aria-hidden="true">→</span></a>
 <p class="oi">${ico.phone}<span>${esc(phone)}</span></p>
 <p class="oi">${ico.mail}<span>${esc(email)}</span></p>
 </div>`,

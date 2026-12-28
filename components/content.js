@@ -31,6 +31,8 @@ Site.offices = [
     company: 'RIVERSOURCE CAPITAL MANAGEMENT PRIVATE LIMITED',
     address:
       'Office No – 404 – 05, Sentinel, Central Avenue, Hiranandani Gardens, Panchkutir Ganesh Nagar, Powai, Mumbai, Maharashtra 400076',
+    // Google Maps listing used by "Get directions"
+    map: 'Sentinel Building, 4WF7+92X, Hiranandani Gardens, Panchkutir Ganesh Nagar, Powai, Mumbai, Maharashtra 400076',
     phone: '+91 22 6574 2400',
     email: 'info@riversourcecap.com',
   },
