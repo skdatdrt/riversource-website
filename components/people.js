@@ -33,14 +33,14 @@
           .filter(([, p]) => p.group === group)
           .map(
             ([key, p], i) => `
-<a class="pp" href="${link(key)}" data-r style="--d:${i * 0.1}s">${portrait(p)}
+<a class="pp" href="${link(key === 'pvishnu' ? 'pvishnubd' : key)}" data-r style="--d:${i * 0.1}s">${portrait(p)}
 <h3>${esc(p.name)}</h3><div class="r">${esc(p.role)}</div><span class="pgo">Know More <span aria-hidden="true">→</span></span></a>`,
           )
           .join(''),
       );
     }
   } else {
-    const person = people[current];
+    const person = people[current === 'pvishnubd' ? 'pvishnu' : current];
     mount(
       'portrait',
       `<div class="pcol">${portrait(person)}<h1 class="pnm">${esc(person.name)}</h1><p class="prl">${esc(person.role)}</p></div>`,

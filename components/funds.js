@@ -2,7 +2,7 @@
   const { mount, link, current, esc } = Site;
   const fund = Site.funds[current];
   if (fund) {
-    mount('fund-title', esc(fund.name) + (current === 'intl' ? ', through GIFT City.' : ''));
+    mount('fund-title', esc(fund.name) + (current === 'intl' ? ',<br />GIFT City.' : ''));
     mount(
       'fund-facts',
       `<section class="sec ffacts"><div class="w">

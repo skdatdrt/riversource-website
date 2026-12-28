@@ -19,7 +19,6 @@
     'principles',
     `<section class="sec dk"><div class="w">
 <h2 data-r style="--d:0s">Our Principles</h2>
-${current === 'about' ? ' <p>' + intro + '</p>' : ''}
 <div class="grid g3">${Site.principles
       .map(
         ([key, title, text], i) => `

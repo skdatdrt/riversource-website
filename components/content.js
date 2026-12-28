@@ -135,7 +135,7 @@ Site.principles = [
 Site.principlesIntro = 'Six principles that guide every decision we make.';
 Site.philosophy = {
   t: 'text',
-  h: 'Our Philosophy',
+  h: 'Philosophy',
   sub: 'Private Capital | Curated Opportunities | Long-Term Relationships',
   p: [
     'We seek to build enduring relationships with a select group of private clients and families, acting as a trusted investment partner across changing market cycles and evolving capital requirements.',
