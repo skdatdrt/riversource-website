@@ -28,7 +28,7 @@ html {
   max-width: 20ch;
 }
 #v2 .i2 .ban .bnl p b {
-  color: #fff;
+  color: var(--gold2);
 }
 @media (min-width: 1800px) {
   #v2 .hd .in {
