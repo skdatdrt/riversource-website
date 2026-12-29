@@ -10,12 +10,38 @@
     // the last four words stay together so the final line is never a lone word
     wp.innerHTML = parts.slice(0, -4).concat(parts.slice(-4).join('\u00a0')).join(' ');
   });
+  // keep 4 words together on the last line, but drop to 3 or 2 when the group
+  // would leave a badly stretched justified line above it
+  function fitTail() {
+    wps.forEach((wp) => {
+      const sp = [...wp.children];
+      const joins = sp.slice(-3).map((s) => s.previousSibling);
+      const W = wp.clientWidth;
+      for (let keep = 3; keep >= 1; keep--) {
+        joins.forEach((j, i) => (j.data = i >= 3 - keep ? '\u00a0' : ' '));
+        const lines = {};
+        sp.forEach((s) => {
+          const r = s.getBoundingClientRect();
+          lines[Math.round(r.top)] = (lines[Math.round(r.top)] || 0) + r.width;
+        });
+        const fills = Object.keys(lines)
+          .sort((a, b) => a - b)
+          .slice(0, -1)
+          .map((k) => lines[k] / W);
+        if (!fills.length || Math.min(...fills) >= 0.78) break;
+      }
+    });
+  }
+  fitTail();
+  document.fonts && document.fonts.ready.then(fitTail);
+  addEventListener('resize', fitTail);
   const ws = $$('#v2 .words span');
   function words() {
-    // the statement can span several paragraphs: light them as one block
+    // the statement can span several paragraphs: light them as one block,
+    // fully lit once the last line is on screen (bottom at 80% of the viewport)
     const top = wps[0].getBoundingClientRect().top;
     const height = wps[wps.length - 1].getBoundingClientRect().bottom - top;
-    const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - top) / (height + innerHeight * 0.35)));
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - top) / (height + innerHeight * 0.05)));
     const n = Math.round(p * ws.length);
     ws.forEach((s, i) => s.classList.toggle('lit', rm || i < n));
   }
