@@ -79,7 +79,13 @@
 #v2 .hero h1.tagl {
   font-size: clamp(38px, 5vw, 84px);
   line-height: 1.04;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+  font-weight: 700;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 2px 24px rgba(0, 0, 0, 0.5);
+}
+#v2 .hero h1.tagl .g {
+  color: var(--gold2);
 }
 #v2 .hero .cap p {
   position: relative;
@@ -251,4 +257,127 @@
 main.home p {
   text-align: justify;
   hyphens: auto;
+}
+/* statement section: heading top-left, copy bottom-left, halftone river field on the right */
+#v2 .stm {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+#v2 .stm::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: url('../img/stm-field.svg') no-repeat right -2vw bottom / auto 92%;
+}
+#v2 .stm h2 {
+  margin: 0 0 40px;
+  max-width: 13em;
+  font-size: clamp(36px, 4.2vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+#v2 .stm h2::before {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin-bottom: 28px;
+  background: var(--gold);
+}
+#v2 .stm h2 .k {
+  color: #7d6420;
+}
+#v2 .stm h2 .s {
+  color: #111;
+}
+#v2 .stm h2 .s b {
+  font-weight: 400;
+  color: inherit;
+}
+@media (min-width: 960px) {
+  #v2 .stm {
+    padding-block: clamp(72px, 10.5vh, 120px);
+  }
+  #v2 .stm::before {
+    background-size: auto 100%;
+    background-position: right -2vw center;
+  }
+  #v2 .stm .w {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #v2 .stm h2 {
+    grid-column: 1;
+    margin: 0;
+    font-size: clamp(34px, 3.4vw, 54px);
+  }
+  #v2 .stm .txt {
+    grid-column: 1;
+    padding-top: 32px;
+  }
+  #v2 .stm .txt .words {
+    font-size: clamp(16px, 1.2vw, 19px);
+    line-height: 1.6;
+  }
+}
+@media (max-width: 959px) {
+  #v2 .stm::before {
+    opacity: 0.4;
+    background-position: right -18vw bottom;
+    background-size: 110vw auto;
+  }
+}
+/* live particle canvas replaces the static field once js/stm-field.js has loaded */
+#v2 .stm.live::before {
+  display: none;
+}
+#v2 .stm .fld {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media (max-width: 959px) {
+  #v2 .stm .fld {
+    opacity: 0.4;
+  }
+}
+/* on arrival: gold rule draws left to right, then heading and copy fade in (opacity only) */
+#v2 .stm [data-r] {
+  transform: none;
+  transition: opacity 1.6s var(--ease);
+}
+#v2 .stm h2[data-r] {
+  opacity: 1;
+}
+#v2 .stm h2 > span {
+  opacity: 0;
+  transition: opacity 1.6s var(--ease) 0.5s;
+}
+#v2 .stm h2.in > span {
+  opacity: 1;
+}
+#v2 .stm h2::before {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s var(--ease);
+}
+#v2 .stm h2.in::before {
+  transform: scaleX(1);
+}
+#v2 .stm .txt[data-r] {
+  transition-delay: 0.9s;
+}
+@media (prefers-reduced-motion: reduce) {
+  #v2 .stm h2 > span {
+    opacity: 1;
+  }
+  #v2 .stm h2::before {
+    transform: none;
+  }
 }
